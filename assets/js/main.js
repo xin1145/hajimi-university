@@ -133,6 +133,27 @@
     sections.forEach(function (s) { sectionIO.observe(s); });
   }
 
+  /* ---------- notice category filter (academics.html) ---------- */
+  var filterChips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+  var noticeCards = Array.prototype.slice.call(document.querySelectorAll('.notice-card[data-category]'));
+  if (filterChips.length && noticeCards.length) {
+    filterChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var cat = chip.getAttribute('data-filter');
+        filterChips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('active', on);
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        noticeCards.forEach(function (card) {
+          var show = cat === 'all' || card.getAttribute('data-category') === cat;
+          if (show) card.removeAttribute('hidden');
+          else card.setAttribute('hidden', '');
+        });
+      });
+    });
+  }
+
   /* ---------- back to top ---------- */
   var toTop = document.getElementById('toTop');
   function onScrollTop() {
