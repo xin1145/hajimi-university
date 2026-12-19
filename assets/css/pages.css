@@ -543,3 +543,7 @@ body { overflow-wrap: anywhere; }
 .ws-dropzone > span.gl-drop-hint { color: #8798ad; }
 .github-library-section .ws-progress { margin-top: 14px; }
 .github-library-section .ws-msg { overflow-wrap: anywhere; }
+
+/* Dual submission e-mail links (research workspace) */
+.ws-submit-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 13px; line-height: 1.8; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+.ws-submit-links .text-link { margin: 0; font-size: 13px; }
