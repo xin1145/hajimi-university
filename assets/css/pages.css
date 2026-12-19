@@ -278,6 +278,15 @@
 .hero-badges span::before { content: "✦"; font-size: 11px; color: var(--gold-light); }
 .about-links { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
 
+/* 语言切换 中文 / EN */
+.topbar .lang { display: inline-flex; align-items: center; gap: 6px; }
+.topbar .lang a { color: #c4d2e4; }
+.topbar .lang a:hover { color: #fff; text-decoration: underline; }
+.topbar .lang .lang-current { color: #fff; font-weight: 600; }
+@media (max-width: 620px) {
+  .topbar .lang a { display: inline; }
+}
+
 /* 首页认证与评价栏目：深蓝 + 金色徽章 */
 .accreditation {
   position: relative; overflow: hidden;
