@@ -1,5 +1,15 @@
 {
   "version": 1,
-  "updated": "2026-12-19T00:00:00.000Z",
-  "books": []
+  "updated": "2026-12-19T08:19:46.676Z",
+  "books": [
+    {
+      "name": "hajimi-research-project-20261219 (1).json",
+      "title": "hajimi-research-project-20261219 (1)",
+      "path": "research/hajimi-research-project-20261219 (1).json",
+      "size": 422,
+      "type": "application/json",
+      "uploadedAt": "2026-12-19T08:19:46.676Z",
+      "visibility": "public"
+    }
+  ]
 }
