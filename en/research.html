@@ -93,6 +93,74 @@
     <p class="page-hero-sub">An interdisciplinary research training program for undergraduates · First cohort starts in September 2027 with the Class of 2027</p>
   </div>
 </section>
+<section class="section workspace-section" id="workspace">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">PROJECT WORKSPACE</p>
+      <h2>Project Workspace</h2>
+      <div class="head-line" aria-hidden="true"></div>
+    </div>
+    <div class="workspace-shell">
+      <div class="ws-intro">
+        <p class="lead-text">Set up your Research Learning Project record here: fill in the project details and upload your files.</p>
+        <p class="ws-local-note"><span class="ws-note-icon" aria-hidden="true">i</span><span><strong>Local storage notice:</strong> Project information and files are stored only in this browser's local database (IndexedDB) on this device and are not uploaded to any server. Clearing browser data or switching devices will lose them. For formal submission, email research@hajimi.university.</span></p>
+      </div>
+      <div class="workspace-grid">
+        <div class="ws-panel">
+          <h3>Project Details</h3>
+          <form id="wsProjectForm" novalidate autocomplete="off">
+            <label class="ws-field"><span>Project Title</span><input type="text" id="wsTitle" name="title" maxlength="80" placeholder="e.g. Exploring the aroma compounds of campus catnip"></label>
+            <label class="ws-field"><span>Research Direction</span>
+              <select id="wsDirection" name="direction">
+                <option value="">Select a research direction</option>
+                <option value="ai">Artificial Intelligence &amp; Visual Reasoning</option>
+                <option value="ecology">Cold-Region Ecology &amp; Smart Breeding</option>
+                <option value="plants">Catnip &amp; Distinctive Plant Resources</option>
+                <option value="materials">New Materials &amp; Advanced Manufacturing</option>
+                <option value="digital">Digital Humanities &amp; Cultural Creativity</option>
+                <option value="energy">New Energy &amp; Power Engineering</option>
+              </select>
+            </label>
+            <label class="ws-field"><span>Project Members</span><input type="text" id="wsMembers" name="members" maxlength="200" placeholder="Names and student IDs, separated by commas"></label>
+            <label class="ws-field"><span>Supervisor</span><input type="text" id="wsAdvisor" name="advisor" maxlength="60" placeholder="Supervisor's name"></label>
+            <label class="ws-field"><span>Project Summary</span><textarea id="wsSummary" name="summary" rows="4" maxlength="500" placeholder="Briefly describe your research question, methods and expected outcomes"></textarea></label>
+            <div class="ws-save-line"><span class="ws-savedot" aria-hidden="true"></span><span id="wsSaveState">Saved on this device</span></div>
+          </form>
+          <div class="ws-progress">
+            <div class="ws-progress-head"><span>Project completeness</span><span id="wsProgressText">0%</span></div>
+            <div class="ws-progress-track" role="progressbar" aria-label="Project completeness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wsProgressBarWrap"><i id="wsProgressBar"></i></div>
+            <p id="wsProgressNote">Complete the project details and upload files to increase completeness.</p>
+          </div>
+        </div>
+        <div class="ws-panel">
+          <div class="ws-files-head"><h3>Project Files</h3><span class="ws-count" id="wsFileCount">0 files</span></div>
+          <div class="ws-dropzone" id="wsDropzone" tabindex="0" role="button" aria-label="Upload project files">
+            <span class="ws-upload-icon" aria-hidden="true">↑</span>
+            <strong>Click or drag files here to upload</strong>
+            <span>Any format accepted; max 50 MB per file; multiple files allowed</span>
+            <input type="file" id="wsFileInput" multiple hidden>
+          </div>
+          <div class="ws-toolbar">
+            <span>Total size: <strong id="wsTotalSize">0 B</strong></span>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsClearFiles">Clear files</button>
+          </div>
+          <p class="ws-msg" id="wsMessage" role="status" aria-live="polite"></p>
+          <ul class="ws-file-list" id="wsFileList" aria-label="Uploaded files"></ul>
+          <div class="ws-empty" id="wsEmpty">No files yet. Upload your research plan, questionnaires, experimental data, progress reports or images.</div>
+          <noscript><p class="ws-msg ws-msg-error">JavaScript is required to save information and upload files in the workspace.</p></noscript>
+        </div>
+      </div>
+      <div class="ws-actions">
+        <div class="ws-action-btns">
+          <button type="button" class="btn btn-gold" id="wsExport">Export Project Record</button>
+          <button type="button" class="ws-btn ws-btn-danger" id="wsReset">Clear Workspace</button>
+        </div>
+        <a class="text-link" href="mailto:research@hajimi.university">For formal submission, email research@hajimi.university <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="section-head"><p class="eyebrow">ABOUT THE PROJECT</p><h2>About the Project</h2><div class="head-line" aria-hidden="true"></div></div>
@@ -215,5 +283,6 @@
 </button>
 
 <script src="../assets/js/main.js"></script>
+<script src="../assets/js/research-workspace.js"></script>
 </body>
 </html>
