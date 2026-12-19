@@ -1,6 +1,6 @@
 /* Hajimi University Library · E-Book Library (local-only bookshelf)
  * Files are stored in this browser's IndexedDB — nothing is uploaded to a server.
- * Used by ebooks.html (zh) and en/ebooks.html (en). Bilingual messages by <html lang>.
+ * Used by ebooks.html and the localized e-book pages. Messages by <html lang>.
  */
 (function () {
   'use strict';
@@ -8,7 +8,9 @@
   var dropzone = document.getElementById('ebDropzone');
   if (!dropzone) return;
 
-  var lang = (document.documentElement.lang || 'zh-CN').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
+  var rawLang = (document.documentElement.lang || 'zh-CN').toLowerCase();
+  var lang = rawLang.indexOf('zh') === 0 ? 'zh' : rawLang.indexOf('ru') === 0 ? 'ru' : rawLang.indexOf('ja') === 0 ? 'ja' : rawLang.indexOf('de') === 0 ? 'de' : 'en';
+  var LOCALE = { zh: 'zh-CN', en: 'en-US', ru: 'ru-RU', ja: 'ja-JP', de: 'de-DE' }[lang];
   var MAX_FILE = 100 * 1024 * 1024;   // 100 MB per e-book
   var MAX_TOTAL = 500 * 1024 * 1024;  // 500 MB total
   var DB_NAME = 'hajimi-ebook-library';
@@ -54,6 +56,63 @@
       download: 'Download',
       del: 'Delete',
       nothingToClear: 'The E-Book Library is empty.'
+    },
+    ru: {
+      bookCount: function (n) { return 'Книг: ' + n; },
+      added: function (n) { return 'Добавлено книг: ' + n + '. Книги сохранены в этом браузере на устройстве.'; },
+      unsupported: function (name) { return '«' + name + '» — неподдерживаемый формат электронной книги, файл не добавлен.'; },
+      tooLarge: function (name) { return '«' + name + '» превышает лимит 100 МБ и не был добавлен.'; },
+      totalLimit: 'Достигнут лимит электронной библиотеки (500 МБ). Сначала удалите некоторые книги.',
+      saveFailed: 'Не удалось сохранить: хранилище браузера заполнено или недоступно в приватном режиме.',
+      storageUnavailable: 'Локальная база данных браузера недоступна, поэтому загрузка временно отключена. Выйдите из приватного режима или попробуйте другой браузер.',
+      confirmDelete: function (name) { return 'Удалить электронную книгу «' + name + '»?'; },
+      deleted: function (name) { return 'Книга «' + name + '» удалена.'; },
+      confirmReset: 'Очистить всю электронную библиотеку? Все книги будут удалены. Это действие нельзя отменить.',
+      reset: 'Электронная библиотека очищена.',
+      exported: 'Каталог экспортирован в JSON (только библиографические сведения, без содержимого книг).',
+      emptyHint: 'Книжная полка пока пуста. Загрузите первую электронную книгу, чтобы начать создавать личную цифровую коллекцию.',
+      noMatch: 'Подходящих электронных книг не найдено.',
+      download: 'Скачать',
+      del: 'Удалить',
+      nothingToClear: 'Электронная библиотека пуста.'
+    },
+    ja: {
+      bookCount: function (n) { return n + ' 冊の電子書籍'; },
+      added: function (n) { return n + ' 冊の電子書籍を追加し、この端末のブラウザに保存しました。'; },
+      unsupported: function (name) { return '「' + name + '」は対応していない電子書籍の形式のため追加されませんでした。'; },
+      tooLarge: function (name) { return '「' + name + '」は 100 MB の上限を超えているため追加されませんでした。'; },
+      totalLimit: '電子書籍ライブラリの容量上限（500 MB）に達しました。先にいくつかの電子書籍を削除してください。',
+      saveFailed: '保存に失敗しました。ブラウザの保存容量が不足しているか、プライベートモードの可能性があります。',
+      storageUnavailable: 'ブラウザのローカルデータベースを利用できないため、アップロードは一時的に停止しています。プライベートモードを終了するか、別のブラウザでお試しください。',
+      confirmDelete: function (name) { return '「' + name + '」を削除しますか？'; },
+      deleted: function (name) { return '「' + name + '」を削除しました。'; },
+      confirmReset: '電子書籍ライブラリをすべて空にしますか？すべての電子書籍が削除され、元に戻せません。',
+      reset: '電子書籍ライブラリを空にしました。',
+      exported: '書誌一覧を JSON ファイルとして書き出しました（書誌情報のみ、電子書籍の内容は含みません）。',
+      emptyHint: '本棚はまだ空です。最初の電子書籍をアップロードして、あなただけのデジタル本棚を作りましょう。',
+      noMatch: '一致する電子書籍が見つかりませんでした。',
+      download: 'ダウンロード',
+      del: '削除',
+      nothingToClear: '電子書籍ライブラリはまだ空です。'
+    },
+    de: {
+      bookCount: function (n) { return n + (n === 1 ? ' E-Book' : ' E-Books'); },
+      added: function (n) { return n + (n === 1 ? ' E-Book hinzugefügt und in diesem Browser auf diesem Gerät gespeichert.' : ' E-Books hinzugefügt und in diesem Browser auf diesem Gerät gespeichert.'); },
+      unsupported: function (name) { return '„' + name + '“ ist kein unterstütztes E-Book-Format und wurde nicht hinzugefügt.'; },
+      tooLarge: function (name) { return '„' + name + '“ überschreitet das Limit von 100 MB und wurde nicht hinzugefügt.'; },
+      totalLimit: 'Das Speicherlimit der E-Book-Bibliothek (500 MB) ist erreicht. Bitte löschen Sie zuerst einige E-Books.',
+      saveFailed: 'Speichern fehlgeschlagen: Der Browserspeicher ist voll oder im privaten Modus nicht verfügbar.',
+      storageUnavailable: 'Die lokale Browserdatenbank ist nicht verfügbar, daher sind Uploads vorübergehend deaktiviert. Bitte verlassen Sie den privaten Modus oder verwenden Sie einen anderen Browser.',
+      confirmDelete: function (name) { return '„' + name + '“ löschen?'; },
+      deleted: function (name) { return '„' + name + '“ wurde gelöscht.'; },
+      confirmReset: 'Gesamte E-Book-Bibliothek leeren? Alle E-Books werden gelöscht. Dies kann nicht rückgängig gemacht werden.',
+      reset: 'E-Book-Bibliothek wurde geleert.',
+      exported: 'Katalog als JSON-Datei exportiert (nur bibliografische Angaben; E-Book-Inhalte sind nicht enthalten).',
+      emptyHint: 'Ihr Bücherregal ist leer. Laden Sie das erste E-Book hoch, um Ihre persönliche digitale Bibliothek aufzubauen.',
+      noMatch: 'Keine passenden E-Books gefunden.',
+      download: 'Herunterladen',
+      del: 'Löschen',
+      nothingToClear: 'Die E-Book-Bibliothek ist leer.'
     }
   }[lang];
 
@@ -105,7 +164,7 @@
 
   function formatDate(ts) {
     try {
-      return new Date(ts).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US', {
+      return new Date(ts).toLocaleString(LOCALE, {
         year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
       });
     } catch (e) {
