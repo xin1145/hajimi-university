@@ -79,7 +79,8 @@
       repoNoMatch: '没有找到匹配的电子书。',
       repoLoading: '正在读取仓库书目…',
       repoLoadError: '暂时无法读取仓库书目，请稍后刷新重试。',
-      download: '下载'
+      download: '下载',
+      read: '在线阅读'
     },
     en: {
       eyebrow: 'GITHUB REPOSITORY LIBRARY',
@@ -124,7 +125,8 @@
       repoNoMatch: 'No matching e-books found.',
       repoLoading: 'Loading the repository catalogue…',
       repoLoadError: 'Could not load the repository catalogue. Please refresh later.',
-      download: 'Download'
+      download: 'Download',
+      read: 'Read online'
     },
     ru: {
       eyebrow: 'GITHUB REPOSITORY LIBRARY',
@@ -169,7 +171,8 @@
       repoNoMatch: 'Подходящих книг не найдено.',
       repoLoading: 'Загрузка каталога репозитория…',
       repoLoadError: 'Не удалось загрузить каталог репозитория. Обновите страницу позже.',
-      download: 'Скачать'
+      download: 'Скачать',
+      read: 'Читать онлайн'
     },
     ja: {
       eyebrow: 'GITHUB REPOSITORY LIBRARY',
@@ -214,7 +217,8 @@
       repoNoMatch: '一致する電子書籍が見つかりませんでした。',
       repoLoading: 'リポジトリの書誌を読み込み中…',
       repoLoadError: 'リポジトリの書誌を読み込めませんでした。しばらくしてから再読み込みしてください。',
-      download: 'ダウンロード'
+      download: 'ダウンロード',
+      read: 'オンラインで読む'
     },
     de: {
       eyebrow: 'GITHUB REPOSITORY LIBRARY',
@@ -259,7 +263,8 @@
       repoNoMatch: 'Keine passenden E-Books gefunden.',
       repoLoading: 'Repository-Katalog wird geladen…',
       repoLoadError: 'Repository-Katalog konnte nicht geladen werden. Bitte später neu laden.',
-      download: 'Herunterladen'
+      download: 'Herunterladen',
+      read: 'Online lesen'
     }
   }[lang];
 
@@ -636,6 +641,17 @@
       dl.download = book.name;
       dl.rel = 'noopener';
       dl.setAttribute('aria-label', S.download + ': ' + book.name);
+      var rd = document.createElement('button');
+      rd.type = 'button';
+      rd.className = 'ws-mini ws-mini-read';
+      rd.textContent = S.read;
+      rd.setAttribute('aria-label', S.read + ': ' + book.name);
+      rd.addEventListener('click', function () {
+        if (window.HajimiReader) {
+          window.HajimiReader.openUrl({ name: book.name, title: book.title || titleFromName(book.name), url: ROOT + DIR + '/' + encodeURIComponent(book.name) });
+        }
+      });
+      actions.appendChild(rd);
       actions.appendChild(dl);
 
       li.appendChild(badge);
