@@ -5,42 +5,89 @@
 > **线上地址（GitHub Pages）**：https://xin1145.github.io/hajimi-university/  
 > **GitHub 仓库**：https://github.com/xin1145/hajimi-university
 
+## 校训
+
+**老吴~哦你个你个你个~哈！**
+
 ## 目录结构
 
 ```
 hajimi-university/
-├── index.html               首页（单页，含锚点分区）
-├── 404.html                 404 页面
-├── CNAME                    自定义域名：hajimi.university（GitHub Pages 用）
+├── index.html                       首页（校徽 Hero + 常用链接 + 概况 + 新闻公告 + 院系 + 研究性学习项目 + 招生就业 + 校园生活 + 联系）
+├── research.html                    研究性学习项目
+├── academics.html                   教务通知与公告（支持类别筛选）
+├── notice-curriculum.html           通知详情：2027 级本科培养方案及选课安排
+├── notice-open-day.html             通知详情：冬雪校园开放日
+├── notice-grad-consult.html         通知详情：2028 年首届硕士研究生招生咨询
+├── notice-library-trial.html        通知详情：图书馆试运行开放安排
+├── notice-admission-charter.html    通知详情：2027 年本科招生章程（首批）
+├── undergraduate.html               本科招生（2027 年首届）
+├── graduate.html                    研究生招生（2028 年首届，拟）
+├── career.html                      就业指导
+├── library.html                     图书馆
+├── colleges.html                    全部 18 个学院
+├── news.html                        新闻中心
+├── news-teaching-conference.html    新闻详情：首届教学工作会议
+├── news-unveiling.html              新闻详情：正式揭牌
+├── news-cooperation.html            新闻详情：与寒地生态研究院签约
+├── news-garden.html                 新闻详情：猫薄荷花园科普基地开放
+├── news-forum.html                  新闻详情：首届“弓背学者”学术论坛
+├── 404.html                         404 页面
+├── CNAME                            自定义域名：hajimi.university（本地保留，域名注册后再上传）
 ├── robots.txt
 ├── sitemap.xml
 └── assets/
-    ├── css/style.css        全部样式
-    ├── js/main.js           交互脚本（移动端菜单、滚动显现、数字动画、导航高亮、返回顶部）
+    ├── css/style.css                全站基础样式
+    ├── css/pages.css                子页面与新增内容（研究性学习项目、教务通知、招生等）样式
+    ├── js/main.js                   交互脚本（移动端菜单、滚动显现、数字动画、通知类别筛选、返回顶部）
     └── img/
-        ├── emblem.png       校徽（透明底 1024）
-        ├── emblem@2048.png  校徽（透明底 2048）
-        ├── emblem-white.png 校徽（白底）
-        ├── emblem-512.png   校徽（512 网页用）
-        └── favicon.png      网站图标
+        ├── emblem.png               校徽（透明底 1024）
+        ├── emblem@2048.png          校徽（透明底 2048）
+        ├── emblem-white.png         校徽（白底）
+        ├── emblem-512.png           校徽（512 网页用）
+        └── favicon.png              网站图标
 ```
 
-## 页面分区
+## 首页分区
 
-1. **首屏 Hero**：校徽居中展示 + 校名 + 校训「明德 · 博学 · 弓背 · 致远」+ 按钮
-2. **常用链接**：本科招生 / 研究生招生 / 教务系统 / 图书馆 / 校园邮箱 / 校园地图
-3. **学校概况**：介绍文字、数据统计（2026 年 12 月 19 日建校 / 18 学院 / 56 专业 / 21,000+ 学生）、校训释义
-4. **新闻动态**：头条卡片 + 新闻列表 + 通知公告
-5. **院系设置**：8 个学院卡片
-6. **招生就业**：本科招生 / 研究生招生 / 就业指导 + 咨询横幅
-7. **校园生活**：4 张校园场景卡片 + 数据条
-8. **联系我们**：联系方式 + 示意地图
-9. **页脚** + 返回顶部按钮
-10. 响应式适配（桌面 / 平板 / 手机），移动端为汉堡菜单
+1. **首屏 Hero**：校徽居中展示 + 校名 + 校训「老吴~哦你个你个你个~哈！」+ 按钮
+2. **常用链接**：本科招生 / 研究生招生 / 教务系统 / 图书馆 / 校园邮箱 / 校园地图（分别链接到对应子页面或联系区）
+3. **学校概况**：介绍文字、数据统计（2026 年 12 月 19 日建校 / 18 学院 / 56 本科专业 / 2027 首届本科招生）、校训释义
+4. **新闻动态**：头条卡片 + 新闻列表 + 通知公告（均可跳转详情页）
+5. **院系设置**：8 个学院精选卡片 + 链接到 `colleges.html` 查看全部 18 个学院
+6. **研究性学习项目**：项目简介 + 3 个亮点 + 进入 `research.html`
+7. **招生就业**：本科招生 / 研究生招生 / 就业指导（链接到独立页面）
+8. **校园生活**：4 张校园场景卡片 + 数据条
+9. **联系我们**：联系方式 + 示意地图
+10. **页脚** + 返回顶部按钮
+11. 响应式适配（桌面 / 平板 / 手机），移动端为汉堡菜单
+
+## 日期与事实口径
 
 > 站内所有校名、数据、地址、电话、邮箱、新闻均为**虚构的创意演示内容**，页脚有注明。
 >
-> **日期设定**：学校成立于 **2026 年 12 月 19 日**；站内新闻与公告均发布于建校当日（2026-12-19），招生信息对应 **2027 年首届招生**，不使用任何早于建校日的日期。
+> **建校日期：2026 年 12 月 19 日**。全站不出现早于建校日的日期或事件。
+
+| 时间 | 事件 |
+|---|---|
+| 2026-12-19 | 建校日；全部新闻、公告的发布日；首届教学工作会议、揭牌、签约、科普基地开放、首届“弓背学者”学术论坛 |
+| 2026-12-20 起 | 图书馆试运行开放（周一至周日 8:30–21:30） |
+| 2026-12-24 17:00 | “冬雪校园开放日”预约截止 |
+| 2026-12-26 09:00–16:00 | “冬雪校园开放日” |
+| 2027 年 6 月 | 全国统一高考（首届本科招生） |
+| 2027 年 6 月下旬–7 月 | 志愿填报与录取 |
+| 2027 年 8 月下旬–9 月初 | 2027 级新生第一轮选课 / 补退选 |
+| 2027 年 9 月 | 2027 级首届本科新生入学；研究性学习项目首批启动（申报 9 月 6–20 日） |
+| 2027 年 9 月（拟） | 发布 2028 年硕士研究生招生简章及专业目录 |
+| 2027 年 9–10 月 | 2028 年硕士网上报名 |
+| 2027 年 12 月 | 2028 年硕士全国统考初试 |
+| 2028 年 3–4 月 | 2028 年硕士复试与录取 |
+| 2028 年 9 月 | 首届硕士研究生入学 |
+| 2028 年 4 月 / 10 月 | 研究性学习项目中期检查 / 结题验收 |
+| 2031 年 | 首届本科生（2027 级）预计毕业 |
+
+- 研究生招生为 **2028 年首届**（2027 年发布简章并报名、初试），不写“2027 年推免”等早于建校日的已发生事项。
+- 就业、社团、国家级一流专业建设点等均使用“规划建设 / 规划”等未来时态表述，不写历史就业率、已入驻项目数等新建院校不可能有的历史数据。
 
 ## 本地预览（已部署）
 
@@ -66,9 +113,10 @@ cd C:\Users\xinch\Documents\deepseek-harness\default-workspace\tools\hajimi-serv
 
 也可以直接用任意静态服务器（nginx、`npx serve` 等）指向本目录。
 
-## 自定义
+## 修改与重新生成
 
-- 文案：直接改 `index.html` 里的文字
+- 文案：直接改 `index.html` 或对应子页面 HTML 里的文字
+- 子页面模板：`tools\build_site_pages.py`（生成 `research.html`、`academics.html`、通知/新闻详情、招生、就业、图书馆、学院、新闻中心等 18 个静态子页面；改模板后重新运行即可重新生成）
 - 颜色：`assets/css/style.css` 顶部 `:root` 中的变量（`--primary: #00527c` 等）
 - 校徽：替换 `assets/img/emblem.png`（建议同名覆盖）
 - 年份/联系方式等占位数据：搜索 `index.html` 中的 `0451-8888`、`hajimi.university` 等
@@ -77,12 +125,14 @@ cd C:\Users\xinch\Documents\deepseek-harness\default-workspace\tools\hajimi-serv
 
 **当前状态**：`hajimi.university` 目前 DNS 无记录（NXDOMAIN），RDAP 查询返回 404 —— 该域名**尚未注册/未解析**。需要先由域名持有者去注册商处购买并付费，才能把站点绑定到这个地址。
 
+> 当前线上使用 GitHub Pages 默认地址 `https://xin1145.github.io/hajimi-university/`，所有页面的 canonical / og:url / sitemap 均指向该地址。域名注册并完成 DNS 后，可再统一改回 `hajimi.university` 并上传 `CNAME`。
+
 注册完成后，任选一种托管即可上线：
 
-### 方案 A：GitHub Pages（免费）
-1. 新建 GitHub 仓库，上传本目录全部文件（保留 `CNAME`）
+### 方案 A：GitHub Pages（免费，已启用）
+1. 把本目录文件上传到 GitHub 仓库（暂不上传 `CNAME`，否则 github.io 地址会被重定向到未注册域名）
 2. 仓库 Settings → Pages → Build and deployment：Source 选 `Deploy from a branch`，分支 `main` / 根目录
-3. Settings → Pages → Custom domain 填 `hajimi.university`，勾选 Enforce HTTPS
+3. 域名注册完成后：Settings → Pages → Custom domain 填 `hajimi.university`，勾选 Enforce HTTPS
 4. 在域名注册商处配置 DNS：
    - A 记录（根域名 `@`）：`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`
    - CNAME 记录（`www`）：`<你的用户名>.github.io`
@@ -103,6 +153,6 @@ Resolve-DnsName hajimi.university
 
 ## 已做的基础 SEO / 分享配置
 
-- `<title>`、`meta description`、canonical、Open Graph（og:title / og:description / og:image）
-- `robots.txt`、`sitemap.xml`
+- 每个页面独立的 `<title>`、`meta description`、canonical、Open Graph（og:title / og:description / og:image / og:url）
+- `robots.txt`、`sitemap.xml`（已收录全部 19 个页面）
 - `theme-color`、favicon
