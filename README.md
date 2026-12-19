@@ -53,6 +53,7 @@ hajimi-university/
     ├── js/main.js                   交互脚本（移动端菜单、滚动显现、数字动画、通知类别筛选、返回顶部）
     ├── js/research-workspace.js     研究性学习项目工作台（IndexedDB 本地保存文件、项目信息、导出记录）
     ├── js/ebook-library.js          电子书库（IndexedDB 本地保存电子书、搜索、下载、导出书目）
+    ├── js/library-reader.js         图书馆在线阅读器（PDF / 图片 / TXT / MD / 无 DRM 的 EPUB 文本阅读）
     └── img/
         ├── emblem.png               校徽（透明底 1024）
         ├── emblem@2048.png          校徽（透明底 2048）
@@ -213,6 +214,18 @@ Resolve-DnsName hajimi.university
 - 支持格式：PDF、EPUB、MOBI、AZW3、TXT、DOC/DOCX、PPT/PPTX、RTF、ODT、DJVU、FB2、CBZ、CBR 等；单个文件 ≤ 100 MB，总容量 ≤ 500 MB
 - 与工作台相同的本地限制：电子书只保存在当前浏览器 IndexedDB 中，不会上传到服务器或进入学校馆藏；清除浏览器数据或更换设备后丢失
 - 正式捐赠或推荐电子书请联系 `info@hajimi.university` 或 `xinchen2421@163.com`（保留原邮箱，新增 163 邮箱；五种语言页面均已同步）
+
+### 线上阅览（`assets/js/library-reader.js`）
+
+- 图书馆页面的电子书库入口已突出「线上阅览 / Online Reading」；`ebooks.html` 本地书架与「仓库书库」（GitHub `ebooks/`）每本书旁都有 **在线阅读** 按钮（五种语言的按钮文字已本地化）
+- 支持在线阅读：
+  - **PDF**：浏览器内置 PDF 阅读器（iframe），可点「在新标签页打开」
+  - **图片**：PNG / JPG / WebP / GIF / BMP / AVIF
+  - **TXT / MD**：UTF-8 文本（兼容 UTF-16 LE/BE），支持 A− / A+ 调整字号
+  - **EPUB**：纯 JS 解析无 DRM 的文本类 EPUB（读取 ZIP 中央目录 → `container.xml` → OPF 清单与 spine → 章节 XHTML 提取文本），按章节合并显示，支持字号调整；不保留原书排版和图片，DRM 加密 EPUB 不支持
+  - 其余格式（MOBI、AZW3、DOC/DOCX、PPT/PPTX 等）会提示暂不支持在线阅读，请下载后用专用阅读器打开
+- 阅读器可点右上角 ✕、遮罩或按 Esc 关闭；手机竖屏下全屏显示
+- 注：线上阅览的电子书仍是本地书架（IndexedDB）或 GitHub 仓库中的文件，不会上传到第三方阅读服务
 
 ### 全站书库 · GitHub 仓库上传（`assets/js/github-library.js`）
 
