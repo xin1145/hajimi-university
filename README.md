@@ -192,7 +192,7 @@ Resolve-DnsName hajimi.university
 - **项目完整度**：根据已填写信息与是否上传文件自动计算
 - **导出项目记录**：导出 JSON（项目信息 + 文件清单，不含文件内容）
 - **清空文件 / 清空工作台**：带确认提示的本地清理
-- **重要限制**：这是纯静态站点，没有后端服务器。项目信息和文件只保存在**当前浏览器本机**的 IndexedDB 中，不会上传到任何服务器；清除浏览器数据或换设备/浏览器后无法恢复。正式提交请通过邮件发送至 `research@hajimi.university`。页面内已有显著的“本地保存提示”。
+- **重要限制**：这是纯静态站点，没有后端服务器。项目信息和文件只保存在**当前浏览器本机**的 IndexedDB 中，不会上传到任何服务器；清除浏览器数据或换设备/浏览器后无法恢复。正式提交请通过邮件发送至 `research@hajimi.university` 或 `xinchen2421@163.com`（保留原邮箱，新增 163 邮箱；五种语言的工作台提交链接均已同步）。页面内已有显著的“本地保存提示”。
 
 ### 全站项目资料库 · GitHub 仓库上传（`assets/js/research-library.js`）
 
@@ -212,6 +212,7 @@ Resolve-DnsName hajimi.university
 - 独立页面 `ebooks.html`（英文 `en/ebooks.html`）：上传电子版书籍、搜索书架、下载、删除、导出书目清单
 - 支持格式：PDF、EPUB、MOBI、AZW3、TXT、DOC/DOCX、PPT/PPTX、RTF、ODT、DJVU、FB2、CBZ、CBR 等；单个文件 ≤ 100 MB，总容量 ≤ 500 MB
 - 与工作台相同的本地限制：电子书只保存在当前浏览器 IndexedDB 中，不会上传到服务器或进入学校馆藏；清除浏览器数据或更换设备后丢失
+- 正式捐赠或推荐电子书请联系 `info@hajimi.university` 或 `xinchen2421@163.com`（保留原邮箱，新增 163 邮箱；五种语言页面均已同步）
 
 ### 全站书库 · GitHub 仓库上传（`assets/js/github-library.js`）
 
