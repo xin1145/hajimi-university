@@ -200,3 +200,17 @@ Resolve-DnsName hajimi.university
 - 独立页面 `ebooks.html`（英文 `en/ebooks.html`）：上传电子版书籍、搜索书架、下载、删除、导出书目清单
 - 支持格式：PDF、EPUB、MOBI、AZW3、TXT、DOC/DOCX、PPT/PPTX、RTF、ODT、DJVU、FB2、CBZ、CBR 等；单个文件 ≤ 100 MB，总容量 ≤ 500 MB
 - 与工作台相同的本地限制：电子书只保存在当前浏览器 IndexedDB 中，不会上传到服务器或进入学校馆藏；清除浏览器数据或更换设备后丢失
+
+### 全站书库 · GitHub 仓库上传（`assets/js/github-library.js`）
+
+`ebooks.html` 及四种语言版本在本地书架下方新增「仓库书库」区域，可把电子书**真实上传到 GitHub 仓库**并在全站共享：
+
+- **仓库书库**：读取仓库中的 `ebooks/index.json` 书目，列出 `ebooks/` 目录下的全部电子书，任何访客都可在线下载（`https://xin1145.github.io/hajimi-university/ebooks/文件名`）。
+- **站长上传**：在「站长上传 · 写入 GitHub 仓库」面板中填入一个 GitHub **Fine-grained Token**，然后点击或拖拽电子书文件即可上传。
+  - Token 要求：Repository access 只选 `xin1145/hajimi-university`，Repository permissions 的 **Contents: Read and write**；可到 [fine-grained tokens](https://github.com/settings/personal-access-tokens/new) 创建。
+  - Token 只保存在当前标签页的 `sessionStorage`，关闭标签页即失效，绝不写入站点文件或仓库。
+  - 上传过程通过浏览器直接调用 GitHub REST API（Git Data API）：`POST /git/blobs` → `POST /git/trees` → `POST /git/commits` → `PATCH /git/refs/heads/main`，并把文件登记进 `ebooks/index.json`，全部文件合并为一次提交。
+  - 支持 PDF、EPUB、MOBI、AZW3、TXT、DOC/DOCX、PPT/PPTX、RTF、ODT、DJVU、FB2、CBZ、CBR；单文件 ≤ 100 MB（GitHub 硬限制），同名文件上传前会确认覆盖。
+  - 提交成功后 GitHub Pages 通常约 1 分钟自动重新发布；若仓库有其他新提交导致 ref 冲突，会自动重试（最多 3 次）。
+  - 操作人是站长；普通访客没有 Token，无法写入仓库。Token 丢失或泄露时，可在 GitHub 设置中随时撤销。
+- 文件结构：GitHub 仓库的 `ebooks/` 存电子书文件，`ebooks/index.json` 存书目（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt }] }`）。

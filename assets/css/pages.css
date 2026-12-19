@@ -502,3 +502,17 @@ a.campus-card:hover h3 { text-decoration: underline; text-underline-offset: 4px;
   overflow-wrap: break-word;
   hyphens: auto;
 }
+
+/* ============================================================
+   GitHub Repository Library + admin uploader (assets/js/github-library.js)
+   ============================================================ */
+.github-library-section { background: linear-gradient(180deg, #f0f6fb, #eaf2f9); }
+.gl-help { margin: -4px 0 12px; font-size: 12px; line-height: 1.75; color: #74879d; }
+.gl-token-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 2px; }
+.gl-token-row .ws-btn:disabled { opacity: .55; cursor: not-allowed; }
+.gl-link { font-size: 12.5px; color: var(--primary); text-decoration: none; line-height: 1.5; }
+.gl-link:hover { text-decoration: underline; }
+.ws-dropzone > span.gl-drop-sub { font-size: 12px; color: #6e849c; line-height: 1.7; }
+.ws-dropzone > span.gl-drop-hint { color: #8798ad; }
+.github-library-section .ws-progress { margin-top: 14px; }
+.github-library-section .ws-msg { overflow-wrap: anywhere; }
