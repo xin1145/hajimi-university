@@ -465,3 +465,40 @@
 a.campus-card { text-decoration: none; color: #fff; }
 a.campus-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 .campus-card .campus-more { position: relative; z-index: 1; margin-top: 14px; font-size: 12.5px; letter-spacing: .08em; color: var(--gold-light); font-weight: 600; }
+
+/* Language selector (中文 / English / Русский / 日本語 / Deutsch) */
+.topbar .lang-switch { position: relative; z-index: 300; display: inline-block; color: #fff; }
+.topbar .lang-switch > summary {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  color: #fff; font-size: 13px; padding: 4px 8px; border-radius: 8px; white-space: nowrap;
+  user-select: none; transition: background .2s;
+}
+.topbar .lang-switch > summary:hover { background: rgba(255,255,255,.1); }
+.topbar .lang-switch > summary::-webkit-details-marker { display: none; }
+.topbar .lang-switch > summary::after { content: "▾"; font-size: 10px; color: #9fb3cc; margin-left: 2px; }
+.topbar .lang-switch[open] > summary::after { content: "▴"; }
+.topbar .lang-switch > summary .lang-current { color: #fff; font-weight: 600; }
+.topbar .lang-switch .lang-options {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 400;
+  min-width: 154px; display: flex; flex-direction: column; gap: 2px;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(7, 31, 61, .22); padding: 6px;
+}
+.topbar .lang-switch .lang-options a {
+  display: block; color: #26425f; font-size: 13px; line-height: 1.5;
+  padding: 8px 12px; border-radius: 8px; text-decoration: none; white-space: nowrap;
+}
+.topbar .lang-switch .lang-options a:hover { background: #edf5fc; color: var(--primary); }
+.topbar .lang-switch .lang-options a[aria-current="true"] { background: #eef6fd; color: var(--primary); font-weight: 600; }
+@media (max-width: 620px) {
+  .topbar .lang-switch .lang-options a { display: block; }
+  .topbar .lang-switch { margin-left: auto; }
+}
+
+/* Long-word wrapping for translated editions (German/Russian compound words on narrow screens) */
+.section-head h2, .page-hero h1, .article-body h1, .article-body h2, .article-body h3,
+.info-card h3, .eval-head h3, .accredit-head h3, .page-cta h3, .faq summary,
+.ws-panel > h3, .ws-files-head h3, .hero-title, .hero-sub, .lead-text, .body-text {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
