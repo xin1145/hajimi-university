@@ -26,6 +26,7 @@ hajimi-university/
 ├── graduate.html                    研究生招生（2028 年首届，拟）
 ├── career.html                      就业指导
 ├── library.html                     图书馆
+├── ebooks.html                      电子书库（可上传电子版书籍的本地书架）
 ├── colleges.html                    全部 18 个学院
 ├── news.html                        新闻中心
 ├── news-teaching-conference.html    新闻详情：首届教学工作会议
@@ -37,10 +38,10 @@ hajimi-university/
 ├── CNAME                            自定义域名：hajimi.university（本地保留，域名注册后再上传）
 ├── robots.txt
 ├── sitemap.xml
-├── en/                              英文版（20 个页面，与中文版一一对应；路径结构同上）
+├── en/                              英文版（21 个页面，与中文版一一对应；路径结构同上）
 │   ├── index.html                   英文首页
 │   ├── research.html / accreditation.html / academics.html / undergraduate.html / graduate.html
-│   ├── career.html / library.html / colleges.html / news.html
+│   ├── career.html / library.html / ebooks.html / colleges.html / news.html
 │   ├── notice-*.html（5 个通知详情）
 │   └── news-*.html（5 个新闻详情）
 └── assets/
@@ -48,6 +49,7 @@ hajimi-university/
     ├── css/pages.css                子页面与新增内容（研究性学习项目、教务通知、招生等）样式
     ├── js/main.js                   交互脚本（移动端菜单、滚动显现、数字动画、通知类别筛选、返回顶部）
     ├── js/research-workspace.js     研究性学习项目工作台（IndexedDB 本地保存文件、项目信息、导出记录）
+    ├── js/ebook-library.js          电子书库（IndexedDB 本地保存电子书、搜索、下载、导出书目）
     └── img/
         ├── emblem.png               校徽（透明底 1024）
         ├── emblem@2048.png          校徽（透明底 2048）
@@ -165,12 +167,12 @@ Resolve-DnsName hajimi.university
 
 - 每个页面独立的 `<title>`、`meta description`、canonical、Open Graph（og:title / og:description / og:image / og:url）
 - 中英文页面互相声明 `hreflang`（zh-CN / en）；顶部栏「中文 / EN」可一键切换，并保持当前页面
-- `robots.txt`、`sitemap.xml`（已收录中英文共 40 个页面：中文 20 + 英文 20）
+- `robots.txt`、`sitemap.xml`（已收录中英文共 42 个页面：中文 21 + 英文 21）
 - `theme-color`、favicon
 
 ## 英文版
 
-- 英文首页：`en/index.html`，英文子页面与中文子页面一一对应（共 20 个页面）
+- 英文首页：`en/index.html`，英文子页面与中文子页面一一对应（共 21 个页面）
 - 顶部栏的 **中文 / EN** 可切换语言，并保持在同一页（例如 `research.html` ↔ `en/research.html`）
 - 英文版由 `tools\build_en_site.py` 生成（复用同一套 CSS/JS）；中文子页面由 `tools\build_site_pages.py` 生成
 - 英文版所有日期、事实口径与中文版一致（建校 2026-12-19，首届本科 2027，首届研究生 2028，研究性学习项目 2027-09 启动）
@@ -186,3 +188,10 @@ Resolve-DnsName hajimi.university
 - **导出项目记录**：导出 JSON（项目信息 + 文件清单，不含文件内容）
 - **清空文件 / 清空工作台**：带确认提示的本地清理
 - **重要限制**：这是纯静态站点，没有后端服务器。项目信息和文件只保存在**当前浏览器本机**的 IndexedDB 中，不会上传到任何服务器；清除浏览器数据或换设备/浏览器后无法恢复。正式提交请通过邮件发送至 `research@hajimi.university`。页面内已有显著的“本地保存提示”。
+
+## 图书馆 · 电子书库
+
+- 图书馆页面 `library.html` 顶部新增「电子书库」入口，首页「校园生活」的图书馆卡片也可直接点击进入
+- 独立页面 `ebooks.html`（英文 `en/ebooks.html`）：上传电子版书籍、搜索书架、下载、删除、导出书目清单
+- 支持格式：PDF、EPUB、MOBI、AZW3、TXT、DOC/DOCX、PPT/PPTX、RTF、ODT、DJVU、FB2、CBZ、CBR 等；单个文件 ≤ 100 MB，总容量 ≤ 500 MB
+- 与工作台相同的本地限制：电子书只保存在当前浏览器 IndexedDB 中，不会上传到服务器或进入学校馆藏；清除浏览器数据或更换设备后丢失
