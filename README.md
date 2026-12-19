@@ -37,6 +37,12 @@ hajimi-university/
 ├── CNAME                            自定义域名：hajimi.university（本地保留，域名注册后再上传）
 ├── robots.txt
 ├── sitemap.xml
+├── en/                              英文版（20 个页面，与中文版一一对应；路径结构同上）
+│   ├── index.html                   英文首页
+│   ├── research.html / accreditation.html / academics.html / undergraduate.html / graduate.html
+│   ├── career.html / library.html / colleges.html / news.html
+│   ├── notice-*.html（5 个通知详情）
+│   └── news-*.html（5 个新闻详情）
 └── assets/
     ├── css/style.css                全站基础样式
     ├── css/pages.css                子页面与新增内容（研究性学习项目、教务通知、招生等）样式
@@ -157,5 +163,13 @@ Resolve-DnsName hajimi.university
 ## 已做的基础 SEO / 分享配置
 
 - 每个页面独立的 `<title>`、`meta description`、canonical、Open Graph（og:title / og:description / og:image / og:url）
-- `robots.txt`、`sitemap.xml`（已收录全部 20 个页面）
+- 中英文页面互相声明 `hreflang`（zh-CN / en）；顶部栏「中文 / EN」可一键切换，并保持当前页面
+- `robots.txt`、`sitemap.xml`（已收录中英文共 40 个页面：中文 20 + 英文 20）
 - `theme-color`、favicon
+
+## 英文版
+
+- 英文首页：`en/index.html`，英文子页面与中文子页面一一对应（共 20 个页面）
+- 顶部栏的 **中文 / EN** 可切换语言，并保持在同一页（例如 `research.html` ↔ `en/research.html`）
+- 英文版由 `tools\build_en_site.py` 生成（复用同一套 CSS/JS）；中文子页面由 `tools\build_site_pages.py` 生成
+- 英文版所有日期、事实口径与中文版一致（建校 2026-12-19，首届本科 2027，首届研究生 2028，研究性学习项目 2027-09 启动）
