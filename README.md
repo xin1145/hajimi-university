@@ -44,6 +44,9 @@ hajimi-university/
 │   ├── career.html / library.html / ebooks.html / colleges.html / news.html
 │   ├── notice-*.html（5 个通知详情）
 │   └── news-*.html（5 个新闻详情）
+├── ru/                              俄语版（21 个页面，结构同 en/）
+├── ja/                              日语版（21 个页面，结构同 en/）
+├── de/                              德语版（21 个页面，结构同 en/）
 └── assets/
     ├── css/style.css                全站基础样式
     ├── css/pages.css                子页面与新增内容（研究性学习项目、教务通知、招生等）样式
@@ -166,16 +169,18 @@ Resolve-DnsName hajimi.university
 ## 已做的基础 SEO / 分享配置
 
 - 每个页面独立的 `<title>`、`meta description`、canonical、Open Graph（og:title / og:description / og:image / og:url）
-- 中英文页面互相声明 `hreflang`（zh-CN / en）；顶部栏「中文 / EN」可一键切换，并保持当前页面
-- `robots.txt`、`sitemap.xml`（已收录中英文共 42 个页面：中文 21 + 英文 21）
+- 多语言页面互相声明 `hreflang`（zh-CN / en / ru / ja / de）；顶部栏语言菜单可一键切换，并保持当前页面
+- `robots.txt`、`sitemap.xml`（已收录 5 种语言共 105 个页面：每种语言 21 个）
 - `theme-color`、favicon
 
-## 英文版
+## 多语言版本（中文 / English / Русский / 日本語 / Deutsch）
 
-- 英文首页：`en/index.html`，英文子页面与中文子页面一一对应（共 21 个页面）
-- 顶部栏的 **中文 / EN** 可切换语言，并保持在同一页（例如 `research.html` ↔ `en/research.html`）
-- 英文版由 `tools\build_en_site.py` 生成（复用同一套 CSS/JS）；中文子页面由 `tools\build_site_pages.py` 生成
-- 英文版所有日期、事实口径与中文版一致（建校 2026-12-19，首届本科 2027，首届研究生 2028，研究性学习项目 2027-09 启动）
+- 语言目录：中文在根目录，英文 `en/`，俄语 `ru/`，日语 `ja/`，德语 `de/`；每种语言 21 个页面，一一对应
+- 顶部栏的 **◎ 语言菜单**（中文 / English / Русский / 日本語 / Deutsch）可切换语言，并保持在同一页（例如 `research.html` ↔ `en/research.html` ↔ `ru/research.html` ↔ `ja/research.html` ↔ `de/research.html`）
+- 中文子页面由 `tools\build_site_pages.py` 生成；英文版由 `tools\build_en_site.py` 生成
+- 俄语、日语、德语版由 `tools\i18n_extract.py` 提取英文站点字符串 → 翻译为 `tools\i18n\{lang}_part*.json` → `tools\i18n_build.py` 生成（复用同一套 CSS/JS；JS 界面提示也已内置 5 种语言）
+- 五种语言的日期、事实口径一致（建校 2026-12-19，首届本科 2027，首届研究生 2028，研究性学习项目 2027-09 启动，985/211 为虚构创意设定）
+- 俄语、德语的长单词在窄屏自动换行；导航栏为各语言配置了精简标签，桌面端保持一行
 
 ## 研究性学习项目 · 项目工作台
 
