@@ -35,6 +35,7 @@
       emptyHint: '书架还是空的。上传第一本电子书，开始建立你的个人数字书架。',
       noMatch: '没有找到匹配的电子书。',
       download: '下载',
+      read: '在线阅读',
       del: '删除',
       nothingToClear: '电子书库还是空的。'
     },
@@ -54,6 +55,7 @@
       emptyHint: 'Your bookshelf is empty. Upload the first e-book to start building your personal digital bookshelf.',
       noMatch: 'No matching e-books found.',
       download: 'Download',
+      read: 'Read online',
       del: 'Delete',
       nothingToClear: 'The E-Book Library is empty.'
     },
@@ -73,6 +75,7 @@
       emptyHint: 'Книжная полка пока пуста. Загрузите первую электронную книгу, чтобы начать создавать личную цифровую коллекцию.',
       noMatch: 'Подходящих электронных книг не найдено.',
       download: 'Скачать',
+      read: 'Читать онлайн',
       del: 'Удалить',
       nothingToClear: 'Электронная библиотека пуста.'
     },
@@ -92,6 +95,7 @@
       emptyHint: '本棚はまだ空です。最初の電子書籍をアップロードして、あなただけのデジタル本棚を作りましょう。',
       noMatch: '一致する電子書籍が見つかりませんでした。',
       download: 'ダウンロード',
+      read: 'オンラインで読む',
       del: '削除',
       nothingToClear: '電子書籍ライブラリはまだ空です。'
     },
@@ -111,6 +115,7 @@
       emptyHint: 'Ihr Bücherregal ist leer. Laden Sie das erste E-Book hoch, um Ihre persönliche digitale Bibliothek aufzubauen.',
       noMatch: 'Keine passenden E-Books gefunden.',
       download: 'Herunterladen',
+      read: 'Online lesen',
       del: 'Löschen',
       nothingToClear: 'Die E-Book-Bibliothek ist leer.'
     }
@@ -297,6 +302,18 @@
       del.setAttribute('aria-label', T.del + ': ' + file.name);
       del.addEventListener('click', function () { deleteFile(file); });
 
+      var read = document.createElement('button');
+      read.type = 'button';
+      read.className = 'ws-mini ws-mini-read';
+      read.textContent = T.read;
+      read.setAttribute('aria-label', T.read + ': ' + file.name);
+      read.addEventListener('click', function () {
+        if (window.HajimiReader) {
+          window.HajimiReader.openLocal({ name: file.name, title: file.title || titleFromName(file.name), blob: file.blob });
+        }
+      });
+
+      actions.appendChild(read);
       actions.appendChild(dl);
       actions.appendChild(del);
       li.appendChild(badge);
