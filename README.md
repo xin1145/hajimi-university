@@ -2,6 +2,9 @@
 
 学校风格的静态官网，初始界面以校徽为核心，纯 HTML / CSS / JS，无外部依赖，可直接部署到任意静态托管。
 
+> **线上地址（GitHub Pages）**：https://xin1145.github.io/hajimi-university/  
+> **GitHub 仓库**：https://github.com/xin1145/hajimi-university
+
 ## 目录结构
 
 ```
