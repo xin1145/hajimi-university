@@ -547,3 +547,53 @@ body { overflow-wrap: anywhere; }
 /* Dual submission e-mail links (research workspace) */
 .ws-submit-links { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 13px; line-height: 1.8; color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
 .ws-submit-links .text-link { margin: 0; font-size: 13px; }
+
+/* ============================================================
+   Library · Online Reader (PDF / image / TXT / EPUB)
+   ============================================================ */
+.ws-mini-read { border-color: rgba(0, 82, 124, .35); color: var(--primary); background: var(--primary-soft); font-weight: 600; }
+.ws-mini-read:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+body.reader-open { overflow: hidden; }
+.reader-modal { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.reader-modal[hidden] { display: none !important; }
+.reader-backdrop { position: absolute; inset: 0; background: rgba(3, 15, 32, .76); }
+.reader-panel {
+  position: relative; display: flex; flex-direction: column;
+  width: min(1100px, 100%); height: min(92vh, 920px); height: min(92dvh, 920px);
+  max-height: 100%; background: #fff; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+}
+.reader-header { display: flex; align-items: center; gap: 12px; padding: 12px 16px 12px 20px; border-bottom: 1px solid var(--line); background: #fff; flex-wrap: wrap; }
+.reader-heading { flex: 1; min-width: 0; }
+.reader-heading h2 { margin: 0; font-family: var(--serif); font-size: 18px; color: var(--ink); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-heading p { margin: 2px 0 0; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.reader-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.reader-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 9px;
+  background: #fff; color: #2b4865; font: inherit; font-size: 13px; line-height: 1.4;
+  text-decoration: none; cursor: pointer; white-space: nowrap; transition: all .2s;
+}
+.reader-btn:hover { border-color: var(--primary); color: var(--primary); }
+.reader-btn[hidden] { display: none !important; }
+.reader-close { font-size: 16px; padding: 6px 11px; color: #516a85; }
+.reader-body { flex: 1; min-height: 0; position: relative; display: flex; background: #eef3f8; overflow: hidden; }
+.reader-body iframe { flex: 1; width: 100%; height: 100%; min-height: 60vh; border: 0; background: #fff; }
+.reader-text {
+  width: 100%; height: 100%; overflow: auto; padding: 32px clamp(18px, 5vw, 64px);
+  background: #fffdf8; font-family: Georgia, "Noto Serif SC", "Songti SC", SimSun, serif;
+  font-size: 18px; line-height: 2; color: #243447; white-space: pre-wrap; overflow-wrap: anywhere;
+  -webkit-overflow-scrolling: touch;
+}
+.reader-image-wrap { width: 100%; height: 100%; overflow: auto; display: flex; align-items: flex-start; justify-content: center; padding: 16px; }
+.reader-image { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px; box-shadow: 0 6px 24px rgba(0, 0, 0, .15); }
+.reader-msg { margin: auto; padding: 30px 22px; text-align: center; color: var(--muted); font-size: 15px; line-height: 1.9; max-width: 600px; }
+@media (max-width: 620px) {
+  .reader-modal { padding: 0; align-items: stretch; }
+  .reader-panel { width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+  .reader-header { padding: 9px 10px 9px 12px; gap: 8px; }
+  .reader-heading h2 { font-size: 16px; }
+  .reader-tools { gap: 6px; }
+  .reader-btn { min-height: 34px; padding: 5px 9px; font-size: 12px; }
+  .reader-text { padding: 22px 18px; line-height: 1.95; }
+}
