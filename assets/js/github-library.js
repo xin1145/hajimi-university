@@ -47,9 +47,9 @@
       tokenLink: '创建细粒度 Token ↗',
       verifyBtn: '验证 Token',
       clearToken: '清除 Token',
-      verifyChecking: '正在验证 Token…',
+      verifyChecking: '正在验证 Token 并测试写入权限…',
       verifyOk: function (login) { return 'Token 有效：' + login + ' 对 xin1145/hajimi-university 有写入权限。'; },
-      verifyNoPush: 'Token 有效，但没有本仓库的 Contents 写入权限。',
+      verifyNoPush: 'Token 有效，但不具备 Contents 写入权限。请检查 Token 设置：Repository access 选 Only select repositories 并勾选 xin1145/hajimi-university，Contents 设为 Read and write。',
       tokenMissing: '请先填写 GitHub Token。',
       tokenCleared: '已清除本标签页中的 Token。',
       dropTitle: '点击或拖拽电子书文件到此处，提交到 GitHub 仓库',
@@ -66,7 +66,7 @@
       invalidName: function (name) { return '「' + name + '」文件名无效，已跳过。'; },
       overwriteConfirm: function (names) { return '仓库中已存在同名文件：\n' + names.join('\n') + '\n继续将覆盖它们，是否继续？'; },
       conflictRetry: '仓库刚刚有了新提交，正在重试…',
-      noPush: '该 Token 没有本仓库的写入权限（需要 Contents: Read and write）。',
+      noPush: '该 Token 没有本仓库的 Contents 写入权限：请到 Token 设置勾选本仓库并把 Contents 设为 Read and write（"Public repositories (read-only)" 无法写入）。',
       authFailed: 'Token 无效或已过期，请检查后重试。',
       rateLimit: 'GitHub API 请求过于频繁，请稍后再试。',
       failed: function (msg) { return '上传失败：' + msg; },
@@ -92,9 +92,9 @@
       tokenLink: 'Create a fine-grained token ↗',
       verifyBtn: 'Verify token',
       clearToken: 'Clear token',
-      verifyChecking: 'Verifying token…',
+      verifyChecking: 'Verifying token and testing write access…',
       verifyOk: function (login) { return 'Token is valid: ' + login + ' has write access to xin1145/hajimi-university.'; },
-      verifyNoPush: 'Token is valid, but it has no Contents write access to this repository.',
+      verifyNoPush: 'Token is valid, but it lacks Contents write access. Check the token settings: Repository access → Only select repositories → xin1145/hajimi-university, and Contents → Read and write.',
       tokenMissing: 'Please enter a GitHub token first.',
       tokenCleared: 'Token cleared from this tab.',
       dropTitle: 'Click or drag e-book files here to commit them to the repository',
@@ -111,7 +111,7 @@
       invalidName: function (name) { return '“' + name + '” has an invalid file name and was skipped.'; },
       overwriteConfirm: function (names) { return 'These files already exist in the repository:\n' + names.join('\n') + '\nContinuing will overwrite them. Continue?'; },
       conflictRetry: 'The repository just changed; retrying…',
-      noPush: 'This token has no write access to this repository (requires Contents: Read and write).',
+      noPush: 'This token has no Contents write access to this repository: select the repository in the token settings and set Contents to Read and write (“Public repositories (read-only)” cannot write).',
       authFailed: 'The token is invalid or expired. Please check it and try again.',
       rateLimit: 'GitHub API rate limit reached. Please try again later.',
       failed: function (msg) { return 'Upload failed: ' + msg; },
@@ -137,9 +137,9 @@
       tokenLink: 'Создать fine-grained токен ↗',
       verifyBtn: 'Проверить токен',
       clearToken: 'Очистить токен',
-      verifyChecking: 'Проверка токена…',
+      verifyChecking: 'Проверка токена и права записи…',
       verifyOk: function (login) { return 'Токен действителен: у ' + login + ' есть право записи в xin1145/hajimi-university.'; },
-      verifyNoPush: 'Токен действителен, но не имеет права записи Contents в этот репозиторий.',
+      verifyNoPush: 'Токен действителен, но нет права записи Contents. Проверьте настройки токена: Repository access → Only select repositories → xin1145/hajimi-university, Contents → Read and write.',
       tokenMissing: 'Сначала введите токен GitHub.',
       tokenCleared: 'Токен очищен из этой вкладки.',
       dropTitle: 'Нажмите или перетащите файлы книг сюда, чтобы закоммитить их в репозиторий',
@@ -156,7 +156,7 @@
       invalidName: function (name) { return '«' + name + '» — недопустимое имя файла, пропущен.'; },
       overwriteConfirm: function (names) { return 'Эти файлы уже есть в репозитории:\n' + names.join('\n') + '\nПри продолжении они будут перезаписаны. Продолжить?'; },
       conflictRetry: 'В репозитории только что появился новый коммит; повторяем…',
-      noPush: 'У этого токена нет права записи в репозиторий (нужно Contents: Read and write).',
+      noPush: 'У этого токена нет права записи Contents в репозиторий: выберите репозиторий в настройках токена и установите Contents → Read and write («Public repositories (read-only)» не даёт записи).',
       authFailed: 'Токен недействителен или просрочен. Проверьте его и попробуйте снова.',
       rateLimit: 'Превышен лимит запросов к GitHub API. Попробуйте позже.',
       failed: function (msg) { return 'Не удалось загрузить: ' + msg; },
@@ -182,9 +182,9 @@
       tokenLink: 'Fine-grained トークンを作成 ↗',
       verifyBtn: 'トークンを確認',
       clearToken: 'トークンをクリア',
-      verifyChecking: 'トークンを確認中…',
+      verifyChecking: 'トークンと書き込み権限を確認中…',
       verifyOk: function (login) { return 'トークンは有効です：' + login + ' に xin1145/hajimi-university への書き込み権限があります。'; },
-      verifyNoPush: 'トークンは有効ですが、このリポジトリへの Contents 書き込み権限がありません。',
+      verifyNoPush: 'トークンは有効ですが Contents の書き込み権限がありません。トークン設定で Repository access → Only select repositories → xin1145/hajimi-university、Contents → Read and write を確認してください。',
       tokenMissing: 'GitHub トークンを入力してください。',
       tokenCleared: 'このタブからトークンをクリアしました。',
       dropTitle: 'ここをクリックするか電子書籍ファイルをドラッグしてリポジトリにコミット',
@@ -201,7 +201,7 @@
       invalidName: function (name) { return '「' + name + '」は無効なファイル名のためスキップしました。'; },
       overwriteConfirm: function (names) { return '次のファイルはリポジトリに既に存在します：\n' + names.join('\n') + '\n続行すると上書きされます。続けますか？'; },
       conflictRetry: 'リポジトリに新しいコミットが入りました。再試行します…',
-      noPush: 'このトークンにはリポジトリへの書き込み権限がありません（Contents: Read and write が必要）。',
+      noPush: 'このトークンにはこのリポジトリの Contents 書き込み権限がありません。トークン設定でリポジトリを選択し、Contents を Read and write にしてください（「Public repositories (read-only)」では書き込めません）。',
       authFailed: 'トークンが無効か期限切れです。確認してもう一度お試しください。',
       rateLimit: 'GitHub API のリクエスト上限に達しました。しばらくしてからお試しください。',
       failed: function (msg) { return 'アップロードに失敗しました：' + msg; },
@@ -227,9 +227,9 @@
       tokenLink: 'Fine-grained-Token erstellen ↗',
       verifyBtn: 'Token prüfen',
       clearToken: 'Token löschen',
-      verifyChecking: 'Token wird geprüft…',
+      verifyChecking: 'Token und Schreibrechte werden geprüft…',
       verifyOk: function (login) { return 'Token ist gültig: ' + login + ' hat Schreibrechte für xin1145/hajimi-university.'; },
-      verifyNoPush: 'Token ist gültig, hat aber keine Schreibrechte für Contents in diesem Repository.',
+      verifyNoPush: 'Token ist gültig, hat aber keine Contents-Schreibrechte. Bitte Tokeneinstellungen prüfen: Repository access → Only select repositories → xin1145/hajimi-university, Contents → Read and write.',
       tokenMissing: 'Bitte zuerst einen GitHub-Token eingeben.',
       tokenCleared: 'Token aus diesem Tab gelöscht.',
       dropTitle: 'E-Book-Dateien hier anklicken oder hineinziehen, um sie ins Repository zu committen',
@@ -246,7 +246,7 @@
       invalidName: function (name) { return '„' + name + '“ hat einen ungültigen Dateinamen und wurde übersprungen.'; },
       overwriteConfirm: function (names) { return 'Diese Dateien existieren bereits im Repository:\n' + names.join('\n') + '\nWenn Sie fortfahren, werden sie überschrieben. Fortfahren?'; },
       conflictRetry: 'Im Repository gab es gerade einen neuen Commit; neuer Versuch…',
-      noPush: 'Dieser Token hat keine Schreibrechte für das Repository (Contents: Read and write erforderlich).',
+      noPush: 'Dieser Token hat keine Contents-Schreibrechte für das Repository: Repository in den Tokeneinstellungen auswählen und Contents auf Read and write stellen („Public repositories (read-only)“ erlaubt kein Schreiben).',
       authFailed: 'Der Token ist ungültig oder abgelaufen. Bitte prüfen und erneut versuchen.',
       rateLimit: 'GitHub-API-Ratenlimit erreicht. Bitte später erneut versuchen.',
       failed: function (msg) { return 'Upload fehlgeschlagen: ' + msg; },
@@ -580,8 +580,14 @@
     if (!token) { showVerifyMessage(S.tokenMissing, 'error'); return; }
     showVerifyMessage(S.verifyChecking, '');
     apiFetch('GET', '/user', token).then(function (user) {
-      return apiFetch('GET', '/repos/' + OWNER + '/' + REPO, token).then(function (repo) {
-        if (!(repo && repo.permissions && repo.permissions.push)) { showVerifyMessage(S.verifyNoPush, 'error'); return; }
+      /* GET /repos/{owner}/{repo} only describes the signed-in USER's role, not a
+         fine-grained token's own grant. Instead create a tiny dangling blob, which
+         requires the Contents: write grant and leaves no visible change. */
+      return apiFetch('POST', '/repos/' + OWNER + '/' + REPO + '/git/blobs', token, {
+        content: 'hajimi upload permission check',
+        encoding: 'utf-8'
+      }).then(function (blob) {
+        if (!blob || !blob.sha) { showVerifyMessage(S.verifyNoPush, 'error'); return; }
         showVerifyMessage(S.verifyOk(user && user.login ? user.login : 'GitHub'), 'success');
       });
     }).catch(function (err) { showVerifyMessage(errorText(err), 'error'); });
