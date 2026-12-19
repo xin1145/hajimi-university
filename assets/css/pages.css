@@ -503,6 +503,19 @@ a.campus-card:hover h3 { text-decoration: underline; text-underline-offset: 4px;
   hyphens: auto;
 }
 
+/* Portrait-phone safety: translated labels / long compounds wrap instead of widening
+   grid tracks or flex rows (fixes 320–360px portrait overflow). */
+body { overflow-wrap: anywhere; }
+.btn, button, summary, .ws-mini { overflow-wrap: anywhere; }
+.about-grid > *, .quicklinks-grid > *, .news-grid > *, .news-list, .news-item, .news-info,
+.news-cards > *, .info-grid > *, .fact-strip > *, .accredit-grid > *, .eval-grid > *,
+.workspace-grid > *, .motto-grid > *, .campus-grid > *, .admission-grid > *, .contact-grid > *,
+.footer-grid > *, .about-stats > *, .campus-strip > *, .ql-text { min-width: 0; }
+.stat-date { white-space: normal; line-height: 1.3; overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .stat-date { font-size: clamp(13px, 4.1vw, 17px); }
+}
+
 /* ============================================================
    GitHub Repository Library + admin uploader (assets/js/github-library.js)
    ============================================================ */

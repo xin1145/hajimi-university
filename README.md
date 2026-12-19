@@ -194,6 +194,18 @@ Resolve-DnsName hajimi.university
 - **清空文件 / 清空工作台**：带确认提示的本地清理
 - **重要限制**：这是纯静态站点，没有后端服务器。项目信息和文件只保存在**当前浏览器本机**的 IndexedDB 中，不会上传到任何服务器；清除浏览器数据或换设备/浏览器后无法恢复。正式提交请通过邮件发送至 `research@hajimi.university`。页面内已有显著的“本地保存提示”。
 
+### 全站项目资料库 · GitHub 仓库上传（`assets/js/research-library.js`）
+
+`research.html` 及四种语言版本在工作台下方新增「全站项目资料库 · GitHub 仓库」区域，可把项目资料**真实上传到 GitHub 仓库**并在全站共享：
+
+- **仓库资料**：读取仓库中的 `research/index.json` 清单，列出 `research/` 目录下的全部项目资料，任何访客都可在线下载（`https://xin1145.github.io/hajimi-university/research/文件名`）。
+- **站长上传**：在「站长上传 · 写入 GitHub 仓库」面板中填入 GitHub **Fine-grained Token**（与电子书库共用同一 Token 输入，会话内一处填写另一处也可用），点击或拖拽文件即可上传；支持研究计划、调查问卷、实验数据、阶段报告、图片等常见格式。
+- **安全限制**：为避免上传文件在站点同源下执行脚本，前端拒绝 HTML/HTM/XHTML/SVG/JS/MJS/CJS/CSS 扩展名，也不允许覆盖保留文件名 `index.json`。
+- Token 要求：Repository access 只选 `xin1145/hajimi-university`，Repository permissions 的 **Contents: Read and write**；Token 只保存在当前标签页的 `sessionStorage`，关闭标签页即失效，绝不写入站点文件或仓库。
+- 上传通过 GitHub REST API（Git Data API）：`POST /git/blobs` → `POST /git/trees` → `POST /git/commits` → `PATCH /git/refs/heads/main`，同时更新 `research/index.json`，全部文件合并为一次提交；单文件 ≤ 100 MB（GitHub 硬限制），同名文件上传前会确认覆盖，ref 冲突自动重试最多 3 次。
+- 提交成功后 GitHub Pages 通常约 1 分钟自动重新发布。普通访客没有 Token，无法写入仓库。
+- 文件结构：GitHub 仓库的 `research/` 存项目资料文件，`research/index.json` 存清单（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt }] }`）。
+
 ## 图书馆 · 电子书库
 
 - 图书馆页面 `library.html` 顶部新增「电子书库」入口，首页「校园生活」的图书馆卡片也可直接点击进入
