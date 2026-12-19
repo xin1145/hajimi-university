@@ -205,7 +205,9 @@ Resolve-DnsName hajimi.university
 - Token 要求：Repository access 只选 `xin1145/hajimi-university`，Repository permissions 的 **Contents: Read and write**；Token 只保存在当前标签页的 `sessionStorage`，关闭标签页即失效，绝不写入站点文件或仓库。
 - 上传通过 GitHub REST API（Git Data API）：`POST /git/blobs` → `POST /git/trees` → `POST /git/commits` → `PATCH /git/refs/heads/main`，同时更新 `research/index.json`，全部文件合并为一次提交；单文件 ≤ 100 MB（GitHub 硬限制），同名文件上传前会确认覆盖，ref 冲突自动重试最多 3 次。
 - 提交成功后 GitHub Pages 通常约 1 分钟自动重新发布。普通访客没有 Token，无法写入仓库。
-- 文件结构：GitHub 仓库的 `research/` 存项目资料文件，`research/index.json` 存清单（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt }] }`）。
+- 文件结构：GitHub 仓库的 `research/` 存项目资料文件，`research/index.json` 存清单（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt, visibility }] }`）。
+- **可见范围（站长）**：验证 Token 后进入「管理员视图」，仓库资料每条右侧多出一个可见范围下拉框（公开 · 所有人 / 仅链接可见 / 仅站长可见），修改后立即提交更新 `research/index.json` 的 `visibility` 字段；上传前也可在左栏「新上传文件的可见范围」选择新文件的默认范围（新文件默认公开；覆盖同名文件时保留原可见范围）。普通访客只能看到 `visibility: "public"` 的资料；「仅链接可见」不出现在列表但可用直接链接访问；「仅站长可见」只在站长解锁的视图显示。
+  - 重要：GitHub 仓库是公开仓库，文件本体仍保存在公开仓库中，可见范围只控制本站列表展示，不是加密或真正的访问权限控制。
 
 ## 图书馆 · 电子书库
 
@@ -239,4 +241,6 @@ Resolve-DnsName hajimi.university
   - 支持 PDF、EPUB、MOBI、AZW3、TXT、DOC/DOCX、PPT/PPTX、RTF、ODT、DJVU、FB2、CBZ、CBR；单文件 ≤ 100 MB（GitHub 硬限制），同名文件上传前会确认覆盖。
   - 提交成功后 GitHub Pages 通常约 1 分钟自动重新发布；若仓库有其他新提交导致 ref 冲突，会自动重试（最多 3 次）。
   - 操作人是站长；普通访客没有 Token，无法写入仓库。Token 丢失或泄露时，可在 GitHub 设置中随时撤销。
-- 文件结构：GitHub 仓库的 `ebooks/` 存电子书文件，`ebooks/index.json` 存书目（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt }] }`）。
+- 文件结构：GitHub 仓库的 `ebooks/` 存电子书文件，`ebooks/index.json` 存书目（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt, visibility }] }`）。
+- **可见范围（站长）**：验证 Token 后进入「管理员视图」，仓库书库每条右侧多出一个可见范围下拉框（公开 · 所有人 / 仅链接可见 / 仅站长可见），修改后立即提交更新 `ebooks/index.json` 的 `visibility` 字段；上传前也可在左栏「新上传文件的可见范围」选择新文件的默认范围（新文件默认公开；覆盖同名文件时保留原可见范围）。普通访客只能看到 `visibility: "public"` 的电子书；「仅链接可见」不出现在列表但可用直接链接访问；「仅站长可见」只在站长解锁的视图显示。
+  - 重要：GitHub 仓库是公开仓库，文件本体仍保存在公开仓库中，可见范围只控制本站列表展示，不是加密或真正的访问权限控制。

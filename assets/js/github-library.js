@@ -268,6 +268,80 @@
     }
   }[lang];
 
+  /* Visibility-scope strings (site listings only; the GitHub repo itself is public). */
+  var V = {
+    zh: {
+      visName: '可见范围',
+      visPublic: '公开 · 所有人',
+      visUnlisted: '仅链接可见',
+      visAdmin: '仅站长可见',
+      visNote: '可见范围只控制本站列表的展示：公开 = 所有访客可见；仅链接 = 不出现在列表，知道链接可直接下载；仅站长 = 仅站长解锁管理视图后可见。注意：GitHub 仓库是公开的，文件本身仍保存在仓库中，无法做到真正的加密访问控制。',
+      newVisLabel: '新上传文件的可见范围',
+      visChanging: '正在更新可见范围…',
+      visibilityChanged: function (name, label) { return '已将「' + name + '」设为：' + label; },
+      visibilityFailed: function (msg) { return '修改可见范围失败：' + msg; },
+      visibilityMissing: '仓库清单中找不到该条目。',
+      adminViewHint: '管理员视图：显示全部条目（含仅链接 / 仅站长可见）。',
+      repoEmptyHidden: '暂时没有公开的电子书。'
+    },
+    en: {
+      visName: 'Visibility',
+      visPublic: 'Public · everyone',
+      visUnlisted: 'Link only',
+      visAdmin: 'Admin only',
+      visNote: 'Visibility only controls listing on this site: Public = listed for everyone; Link only = hidden from the list but downloadable with the direct URL; Admin only = shown only when the administrator unlocks the admin view. Note: the GitHub repository is public, so files are still stored in it; this is not encrypted access control.',
+      newVisLabel: 'Visibility for newly uploaded files',
+      visChanging: 'Updating visibility…',
+      visibilityChanged: function (name, label) { return 'Set “' + name + '” to: ' + label; },
+      visibilityFailed: function (msg) { return 'Could not change visibility: ' + msg; },
+      visibilityMissing: 'This item was not found in the repository manifest.',
+      adminViewHint: 'Administrator view: showing all items (including Link only / Admin only).',
+      repoEmptyHidden: 'No public e-books yet.'
+    },
+    ru: {
+      visName: 'Видимость',
+      visPublic: 'Публично · все',
+      visUnlisted: 'Только по ссылке',
+      visAdmin: 'Только администратор',
+      visNote: 'Видимость управляет только отображением на сайте: Публично = в списке для всех; Только по ссылке = не показывается в списке, но файл доступен по прямой ссылке; Только администратор = видно только в режиме администратора. Внимание: репозиторий GitHub публичный, файлы хранятся в нём; это не шифрованная защита доступа.',
+      newVisLabel: 'Видимость новых файлов',
+      visChanging: 'Обновление видимости…',
+      visibilityChanged: function (name, label) { return 'Для «' + name + '» установлено: ' + label; },
+      visibilityFailed: function (msg) { return 'Не удалось изменить видимость: ' + msg; },
+      visibilityMissing: 'Элемент не найден в списке репозитория.',
+      adminViewHint: 'Режим администратора: показаны все элементы (включая «Только по ссылке» / «Только администратор»).',
+      repoEmptyHidden: 'Публичных электронных книг пока нет.'
+    },
+    ja: {
+      visName: '公開範囲',
+      visPublic: '公開 · 全員',
+      visUnlisted: 'リンク経由のみ',
+      visAdmin: '管理者のみ',
+      visNote: '公開範囲はこのサイトでの一覧表示のみを制御します：公開 = すべての訪問者に表示、リンク経由のみ = 一覧には出ないが直接リンクでダウンロード可能、管理者のみ = 管理者ビューでだけ表示。注意：GitHub リポジトリは公開のためファイル自体はリポジトリに保存されています。暗号化されたアクセス制御ではありません。',
+      newVisLabel: '新規アップロードファイルの公開範囲',
+      visChanging: '公開範囲を更新中…',
+      visibilityChanged: function (name, label) { return '「' + name + '」を「' + label + '」に設定しました。'; },
+      visibilityFailed: function (msg) { return '公開範囲の変更に失敗しました：' + msg; },
+      visibilityMissing: 'リポジトリの一覧にこの項目が見つかりません。',
+      adminViewHint: '管理者ビュー：全項目（リンク経由のみ / 管理者のみを含む）を表示しています。',
+      repoEmptyHidden: '現在、公開されている電子書籍はありません。'
+    },
+    de: {
+      visName: 'Sichtbarkeit',
+      visPublic: 'Öffentlich · alle',
+      visUnlisted: 'Nur per Link',
+      visAdmin: 'Nur Administrator',
+      visNote: 'Die Sichtbarkeit steuert nur die Anzeige auf dieser Website: Öffentlich = in der Liste für alle; Nur per Link = nicht in der Liste, aber über die direkte URL herunterladbar; Nur Administrator = nur in der Admin-Ansicht sichtbar. Hinweis: Das GitHub-Repository ist öffentlich, die Dateien liegen weiterhin darin; dies ist keine verschlüsselte Zugriffskontrolle.',
+      newVisLabel: 'Sichtbarkeit neuer Uploads',
+      visChanging: 'Sichtbarkeit wird aktualisiert…',
+      visibilityChanged: function (name, label) { return '„' + name + '“ wurde gesetzt auf: ' + label; },
+      visibilityFailed: function (msg) { return 'Sichtbarkeit konnte nicht geändert werden: ' + msg; },
+      visibilityMissing: 'Dieser Eintrag wurde in der Repository-Liste nicht gefunden.',
+      adminViewHint: 'Admin-Ansicht: alle Einträge sichtbar (auch Nur per Link / Nur Administrator).',
+      repoEmptyHidden: 'Derzeit keine öffentlichen E-Books.'
+    }
+  }[lang];
+
   /* ---------------- tiny helpers ---------------- */
   function $(id) { return document.getElementById(id); }
   function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
@@ -299,6 +373,21 @@
     var n = String(name || '').replace(/[\\/]/g, '-').replace(/[\u0000-\u001f\u007f]/g, '').trim();
     if (n === '.' || n === '..') return '';
     return n;
+  }
+  function normalizeVisibility(v) { return (v === 'unlisted' || v === 'admin') ? v : 'public'; }
+  function visLabel(v) {
+    v = normalizeVisibility(v);
+    return v === 'unlisted' ? V.visUnlisted : v === 'admin' ? V.visAdmin : V.visPublic;
+  }
+  function fillVisSelect(sel, current) {
+    while (sel.firstChild) sel.removeChild(sel.firstChild);
+    ['public', 'unlisted', 'admin'].forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v;
+      o.textContent = visLabel(v);
+      sel.appendChild(o);
+    });
+    sel.value = normalizeVisibility(current);
   }
 
   /* ---------------- shared: GitHub API ---------------- */
@@ -402,9 +491,11 @@
         books.push({
           name: name,
           title: (b && b.title) || titleFromName(name),
+          path: (b && b.path) || (DIR + '/' + name),
           size: typeof b.size === 'number' ? b.size : 0,
           type: (b && b.type) || '',
-          uploadedAt: (b && (b.uploadedAt || b.uploaded || b.addedAt)) || ''
+          uploadedAt: (b && (b.uploadedAt || b.uploaded || b.addedAt)) || '',
+          visibility: normalizeVisibility(b && b.visibility)
         });
       });
     }
@@ -469,6 +560,11 @@
     '          <a class="gl-link" id="glTokenLink" target="_blank" rel="noopener noreferrer"></a>',
     '        </div>',
     '        <p class="ws-msg" id="glVerifyMsg" role="status" aria-live="polite"></p>',
+    '        <div class="gl-vis-row">',
+    '          <label for="glNewVis" id="glNewVisLabel" class="gl-vis-label"></label>',
+    '          <select id="glNewVis" class="gl-vis-select"></select>',
+    '        </div>',
+    '        <p class="gl-help gl-vis-note" id="glVisNote"></p>',
     '        <div class="ws-dropzone" id="glDropzone" tabindex="0" role="button">',
     '          <span class="ws-upload-icon" aria-hidden="true">&#8593;</span>',
     '          <strong id="glDropTitle"></strong>',
@@ -485,6 +581,7 @@
     '      </div>',
     '      <div class="ws-panel">',
     '        <div class="ws-files-head"><h3 id="glRepoTitle"></h3><span class="ws-count" id="glCount"></span></div>',
+    '        <p class="gl-admin-hint" id="glAdminHint" hidden></p>',
     '        <div class="ebook-search"><input type="search" id="glSearch"></div>',
     '        <ul class="ws-file-list" id="glFileList"></ul>',
     '        <div class="ws-empty" id="glEmpty"></div>',
@@ -511,6 +608,9 @@
   setText('glRepoTitle', S.repoTitle);
   setText('glProgressLabel', S.progressPrepare);
   setText('glEmpty', S.repoLoading);
+  setText('glNewVisLabel', V.newVisLabel);
+  setText('glVisNote', V.visNote);
+  setText('glAdminHint', V.adminViewHint);
 
   var tokenInput = $('glToken');
   var tokenLink = $('glTokenLink');
@@ -529,6 +629,13 @@
   var repoSearch = $('glSearch');
   var repoEmpty = $('glEmpty');
   var repoEmptyText = S.repoLoading;
+  var newVisSelect = $('glNewVis');
+  var adminHint = $('glAdminHint');
+  var UNLOCK_KEY = 'hajimi-github-admin-unlocked';
+  var adminUnlocked = false;
+  try { adminUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1' && !!readStoredToken(); } catch (e) {}
+  var visUpdating = false;
+  fillVisSelect(newVisSelect, 'public');
 
   tokenInput.placeholder = S.tokenPlaceholder;
   tokenLink.href = TOKEN_URL;
@@ -559,6 +666,14 @@
     progressBox.hidden = !show;
     if (!show) { progressBar.style.width = '0%'; progressPct.textContent = '0%'; }
   }
+  function setAdminUnlocked(flag) {
+    adminUnlocked = !!flag;
+    try {
+      if (flag) sessionStorage.setItem(UNLOCK_KEY, '1');
+      else sessionStorage.removeItem(UNLOCK_KEY);
+    } catch (e) {}
+    renderRepoBooks();
+  }
 
   /* ---------------- token storage (sessionStorage only) ---------------- */
   function readStoredToken() {
@@ -574,11 +689,13 @@
   tokenInput.addEventListener('input', function () {
     storeToken(tokenInput.value.trim());
     showVerifyMessage('', '');
+    if (adminUnlocked) setAdminUnlocked(false);
   });
   clearBtn.addEventListener('click', function () {
     tokenInput.value = '';
     storeToken('');
     showVerifyMessage(S.tokenCleared, '');
+    if (adminUnlocked) setAdminUnlocked(false);
   });
   verifyBtn.addEventListener('click', function () {
     var token = tokenInput.value.trim();
@@ -594,6 +711,7 @@
       }).then(function (blob) {
         if (!blob || !blob.sha) { showVerifyMessage(S.verifyNoPush, 'error'); return; }
         showVerifyMessage(S.verifyOk(user && user.login ? user.login : 'GitHub'), 'success');
+        setAdminUnlocked(true);
       });
     }).catch(function (err) { showVerifyMessage(errorText(err), 'error'); });
   });
@@ -602,8 +720,11 @@
   function renderRepoBooks() {
     while (repoList.firstChild) repoList.removeChild(repoList.firstChild);
     var term = repoSearch.value ? repoSearch.value.trim().toLowerCase() : '';
+    var isAdmin = adminUnlocked;
     var total = repoBooks.length;
+    var publicCount = repoBooks.filter(function (b) { return normalizeVisibility(b.visibility) === 'public'; }).length;
     var visible = repoBooks.filter(function (b) {
+      if (!isAdmin && normalizeVisibility(b.visibility) !== 'public') return false;
       if (!term) return true;
       return String(b.title || titleFromName(b.name)).toLowerCase().indexOf(term) !== -1 ||
         String(b.name).toLowerCase().indexOf(term) !== -1;
@@ -612,9 +733,13 @@
       return tb - ta;
     });
 
+    if (adminHint) adminHint.hidden = !isAdmin;
+    if (newVisSelect) newVisSelect.disabled = uploading || visUpdating;
+
     visible.forEach(function (book) {
       var li = document.createElement('li');
-      li.className = 'ws-file';
+      var vis = normalizeVisibility(book.visibility);
+      li.className = 'ws-file' + (isAdmin && vis !== 'public' ? ' gl-vis-' + vis : '');
 
       var badge = document.createElement('span');
       badge.className = 'ws-file-badge';
@@ -654,22 +779,33 @@
       actions.appendChild(rd);
       actions.appendChild(dl);
 
+      var visSel = null;
+      if (isAdmin) {
+        visSel = document.createElement('select');
+        visSel.className = 'gl-vis-select gl-row-select';
+        fillVisSelect(visSel, vis);
+        visSel.setAttribute('aria-label', V.visName + ': ' + (book.title || book.name));
+        visSel.disabled = uploading || visUpdating;
+        visSel.addEventListener('change', function () { changeVisibility(book, visSel.value); });
+      }
+
       li.appendChild(badge);
       li.appendChild(info);
+      if (visSel) li.appendChild(visSel);
       li.appendChild(actions);
       repoList.appendChild(li);
     });
 
     if (loadingState === 'loading') repoCount.textContent = '…';
     else if (loadingState === 'error') repoCount.textContent = '!';
-    else repoCount.textContent = S.repoCount(total);
+    else repoCount.textContent = S.repoCount(isAdmin ? total : publicCount);
 
     repoList.hidden = visible.length === 0;
     repoEmpty.hidden = visible.length > 0;
     if (visible.length === 0) {
       repoEmpty.textContent = loadingState === 'loading' ? S.repoLoading
         : loadingState === 'error' ? S.repoLoadError
-        : (total === 0 ? S.repoEmpty : S.repoNoMatch);
+        : (total === 0 ? S.repoEmpty : (!isAdmin && publicCount === 0 ? V.repoEmptyHidden : S.repoNoMatch));
     }
   }
 
@@ -702,7 +838,7 @@
     return run();
   }
 
-  function commitBatch(token, accepted, confirmedRef) {
+  function commitBatch(token, accepted, confirmedRef, uploadVis) {
     var state = { baseTree: '', parent: '', manifest: null };
 
     function stepRef() {
@@ -727,7 +863,7 @@
         }
         return uploadBlobs(token, accepted, manifest);
       }).then(function (pkg) {
-        return writeCommit(token, state, accepted, pkg);
+        return writeCommit(token, state, accepted, pkg, uploadVis);
       });
     }
 
@@ -750,7 +886,7 @@
       return chain.then(function () { return { blobs: blobs, manifest: manifest }; });
     }
 
-    function writeCommit(token, state, accepted, pkg) {
+    function writeCommit(token, state, accepted, pkg, uploadVis) {
       var uploaded = pkg.blobs || [];
       var manifest = pkg.manifest || { books: [] };
       var names = accepted.map(function (a) { return a.name; });
@@ -758,13 +894,15 @@
         return accepted.every(function (a) { return a.name !== b.name; });
       });
       accepted.forEach(function (a) {
+        var prev = manifest.books.filter(function (b) { return b.name === a.name; })[0];
         merged.unshift({
           name: a.name,
           title: titleFromName(a.name),
           path: DIR + '/' + a.name,
           size: a.size,
           type: a.type || '',
-          uploadedAt: new Date().toISOString()
+          uploadedAt: new Date().toISOString(),
+          visibility: prev ? normalizeVisibility(prev.visibility) : normalizeVisibility(uploadVis)
         });
       });
       var next = { version: 1, updated: new Date().toISOString(), books: merged };
@@ -803,6 +941,68 @@
     return stepRef();
   }
 
+  function setVisibilityCommit(token, name, vis) {
+    return withRetry(function () {
+      var state = {};
+      return apiFetch('GET', '/repos/' + OWNER + '/' + REPO + '/git/ref/heads/' + encodeURIComponent(BRANCH), token).then(function (ref) {
+        state.parent = ref.object.sha;
+        return apiFetch('GET', '/repos/' + OWNER + '/' + REPO + '/git/commits/' + state.parent, token);
+      }).then(function (commit) {
+        state.baseTree = commit.tree.sha;
+        return loadManifestWithToken(token);
+      }).then(function (manifest) {
+        var entry = manifest.books.filter(function (b) { return b.name === name; })[0];
+        if (!entry) throw new Error(V.visibilityMissing);
+        entry.visibility = normalizeVisibility(vis);
+        var next = { version: 1, updated: new Date().toISOString(), books: manifest.books };
+        return uploadBlob(token, utf8ToBase64(JSON.stringify(next, null, 2))).then(function (sha) {
+          return apiFetch('POST', '/repos/' + OWNER + '/' + REPO + '/git/trees', token, {
+            base_tree: state.baseTree,
+            tree: [{ path: MANIFEST_PATH, mode: '100644', type: 'blob', sha: sha }]
+          });
+        }).then(function (tree) {
+          return apiFetch('POST', '/repos/' + OWNER + '/' + REPO + '/git/commits', token, {
+            message: 'Library: set visibility of "' + name + '" to ' + normalizeVisibility(vis) + ' (' + new Date().toISOString() + ')',
+            tree: tree.sha,
+            parents: [state.parent]
+          });
+        }).then(function (commit) {
+          return apiFetch('PATCH', '/repos/' + OWNER + '/' + REPO + '/git/refs/heads/' + encodeURIComponent(BRANCH), token, {
+            sha: commit.sha,
+            force: false
+          }).then(function () { return next; }).catch(function (err) {
+            if (err && (err.status === 422 || err.status === 409)) err.conflict = true;
+            throw err;
+          });
+        });
+      });
+    }, 3);
+  }
+
+  function changeVisibility(book, newVis) {
+    if (visUpdating || uploading) return;
+    var token = tokenInput.value.trim();
+    newVis = normalizeVisibility(newVis);
+    if (!token) { showUploadMessage(S.tokenMissing, 'error'); renderRepoBooks(); return; }
+    if (newVis === normalizeVisibility(book.visibility)) return;
+    visUpdating = true;
+    showUploadMessage(V.visChanging, '');
+    renderRepoBooks();
+    setVisibilityCommit(token, book.name, newVis).then(function (next) {
+      repoBooks = (next.books || []).map(function (b) {
+        return { name: b.name, title: b.title, path: b.path, size: b.size, type: b.type, uploadedAt: b.uploadedAt, visibility: normalizeVisibility(b.visibility) };
+      });
+      loadingState = 'ok';
+      visUpdating = false;
+      setAdminUnlocked(true);
+      showUploadMessage(V.visibilityChanged(book.name, visLabel(newVis)), 'success');
+    }).catch(function (err) {
+      visUpdating = false;
+      renderRepoBooks();
+      showUploadMessage(V.visibilityFailed(errorText(err)), 'error');
+    });
+  }
+
   function setBusy(busy) {
     uploading = busy;
     dropzone.classList.toggle('ws-disabled', busy);
@@ -810,6 +1010,7 @@
     verifyBtn.disabled = busy;
     clearBtn.disabled = busy;
     tokenInput.disabled = busy;
+    renderRepoBooks();
   }
 
   function startUpload(list) {
@@ -838,6 +1039,7 @@
     });
     var accepted = Object.keys(byName).map(function (k) { return byName[k]; });
     if (!accepted.length) { showUploadMessage(problems.join(' '), 'error'); return; }
+    var uploadVis = normalizeVisibility(newVisSelect.value);
 
     setBusy(true);
     showUploadMessage('', '');
@@ -846,12 +1048,13 @@
     var confirmedRef = { checked: false };
 
     withRetry(function () {
-      return commitBatch(token, accepted, confirmedRef);
+      return commitBatch(token, accepted, confirmedRef, uploadVis);
     }, 3).then(function (result) {
       repoBooks = (result.manifest.books || []).map(function (b) {
-        return { name: b.name, title: b.title, size: b.size, type: b.type, uploadedAt: b.uploadedAt };
+        return { name: b.name, title: b.title, path: b.path, size: b.size, type: b.type, uploadedAt: b.uploadedAt, visibility: normalizeVisibility(b.visibility) };
       });
       loadingState = 'ok';
+      setAdminUnlocked(true);
       if (repoSearch.value) repoSearch.value = '';
       renderRepoBooks();
       setProgress(100, S.progressDone);

@@ -597,3 +597,26 @@ body.reader-open { overflow: hidden; }
   .reader-btn { min-height: 34px; padding: 5px 9px; font-size: 12px; }
   .reader-text { padding: 22px 18px; line-height: 1.95; }
 }
+
+/* Repository library: visibility scope (public / link-only / admin-only) */
+.gl-vis-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 2px 0 8px; }
+.gl-vis-label { font-size: 12.5px; font-weight: 600; color: #41566e; }
+.gl-vis-select {
+  font: inherit; font-size: 12.5px; color: #223a55; background: #fff;
+  border: 1px solid #cfdbe9; border-radius: 8px; padding: 5px 8px; max-width: 100%;
+}
+.gl-vis-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 82, 124, .12); }
+.gl-vis-select:disabled { opacity: .6; cursor: not-allowed; }
+.gl-row-select { flex: none; max-width: 160px; }
+.gl-admin-hint {
+  margin: -4px 0 10px; font-size: 12px; line-height: 1.7; color: #8a641f;
+  background: #fff9ec; border: 1px solid #eedfb9; border-radius: 8px; padding: 6px 10px;
+}
+.gl-admin-hint[hidden] { display: none; }
+.ws-file.gl-vis-unlisted { border-style: dashed; }
+.ws-file.gl-vis-admin { border-color: #d6c39a; background: #fffcf4; }
+.gl-vis-note { margin-top: 0; }
+@media (max-width: 620px) {
+  .ws-file .gl-row-select { margin-left: auto; }
+  .gl-vis-row { align-items: flex-start; flex-direction: column; }
+}
