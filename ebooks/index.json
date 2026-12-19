@@ -1,5 +1,22 @@
 {
   "version": 1,
-  "updated": "2026-12-19T00:00:00.000Z",
-  "books": []
+  "updated": "2026-12-19T07:57:25.691Z",
+  "books": [
+    {
+      "name": "1_大爱仙尊无删减特制版(1).epub",
+      "title": "1_大爱仙尊无删减特制版(1)",
+      "path": "ebooks/1_大爱仙尊无删减特制版(1).epub",
+      "size": 19663431,
+      "type": "application/epub+zip",
+      "uploadedAt": "2026-12-19T07:57:25.691Z"
+    },
+    {
+      "name": "10_蛊真人·续 .epub",
+      "title": "10_蛊真人·续 ",
+      "path": "ebooks/10_蛊真人·续 .epub",
+      "size": 12944244,
+      "type": "application/epub+zip",
+      "uploadedAt": "2026-12-19T07:57:25.691Z"
+    }
+  ]
 }
