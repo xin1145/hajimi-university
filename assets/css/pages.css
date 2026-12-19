@@ -264,3 +264,104 @@
   .article-body p { font-size: 15px; }
   .colleges-foot .foot-links { gap: 14px; }
 }
+
+/* ============================================================
+   985 / 211 认证与评价
+   ============================================================ */
+.hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.hero-badges span {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12.5px; letter-spacing: .08em; color: #f1d79a;
+  border: 1px solid rgba(200, 164, 92, .45); background: rgba(200, 164, 92, .12);
+  border-radius: 999px; padding: 5px 14px; line-height: 1.5;
+}
+.hero-badges span::before { content: "✦"; font-size: 11px; color: var(--gold-light); }
+.about-links { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; }
+
+/* 首页认证与评价栏目：深蓝 + 金色徽章 */
+.accreditation {
+  position: relative; overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(720px 360px at 10% 0%, rgba(200, 164, 92, .22), transparent 60%),
+    radial-gradient(720px 400px at 92% 100%, rgba(22, 124, 191, .35), transparent 62%),
+    linear-gradient(140deg, #061b36, #0a2c54 55%, #0c355f);
+}
+.accreditation .section-head h2 { color: #fff; }
+.accreditation .section-head .eyebrow { color: var(--gold-light); }
+.accreditation .section-head .head-line { background: linear-gradient(90deg, var(--gold-light), var(--primary-bright)); }
+.accredit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.accredit-card {
+  position: relative; overflow: hidden;
+  padding: 30px 32px 28px; border-radius: 20px;
+  background: rgba(255, 255, 255, .065); border: 1px solid rgba(255, 255, 255, .16);
+  transition: transform .25s, border-color .25s, background .25s, box-shadow .25s;
+}
+.accredit-card::after {
+  content: ""; position: absolute; right: -52px; top: -52px; width: 170px; height: 170px;
+  border-radius: 50%; border: 1px solid rgba(200, 164, 92, .28);
+  box-shadow: 0 0 0 22px rgba(200, 164, 92, .055); pointer-events: none;
+}
+.accredit-card:hover { transform: translateY(-4px); border-color: rgba(200, 164, 92, .55); background: rgba(255, 255, 255, .09); box-shadow: 0 18px 40px rgba(0, 0, 0, .22); }
+.accredit-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; position: relative; z-index: 1; }
+.accredit-badge {
+  flex: none; width: 78px; height: 78px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--serif);
+  font-weight: 700; font-size: 24px; letter-spacing: .02em; color: #17324d;
+  background: radial-gradient(circle at 32% 28%, #fff5d8, #d9b466 60%, #b8893c);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .28), inset 0 0 0 4px rgba(255, 255, 255, .35), inset 0 0 0 6px rgba(150, 105, 35, .28);
+}
+.accredit-head h3 { font-family: var(--serif); font-size: 23px; color: #fff; margin-bottom: 5px; letter-spacing: .05em; }
+.accredit-sub { font-size: 12.5px; color: #adc2da; letter-spacing: .06em; line-height: 1.6; }
+.accredit-result { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; position: relative; z-index: 1; }
+.accredit-result .pass, .accredit-result .grade {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;
+  border-radius: 999px; padding: 5px 14px; letter-spacing: .03em; line-height: 1.6;
+}
+.accredit-result .pass { background: rgba(74, 196, 140, .16); border: 1px solid rgba(74, 196, 140, .45); color: #8be6b8; }
+.accredit-result .pass::before { content: "✓"; font-weight: 700; }
+.accredit-result .grade { background: rgba(200, 164, 92, .13); border: 1px solid rgba(200, 164, 92, .48); color: #f2d18a; }
+.accredit-desc { color: #c8d8ea; font-size: 14px; line-height: 1.9; margin-bottom: 18px; position: relative; z-index: 1; }
+.accredit-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; list-style: none; padding: 0; margin: 0; position: relative; z-index: 1; }
+.accredit-points li { padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09); }
+.accredit-points li span { display: block; font-size: 11.5px; color: #9fb6d0; letter-spacing: .04em; margin-bottom: 4px; }
+.accredit-points li strong { display: block; font-family: var(--serif); font-size: 15px; font-weight: 600; color: #fff; line-height: 1.4; }
+.accredit-foot { margin-top: 26px; text-align: center; }
+.accredit-note { font-size: 12.5px; color: #92a9c4; margin-bottom: 14px; letter-spacing: .03em; }
+
+/* 认证与评价详情页：浅色卡片 */
+.eval-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+.eval-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 20px;
+  padding: 30px 30px 26px; box-shadow: var(--shadow-sm);
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.eval-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #bcd3e8; }
+.eval-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.eval-head h3 { font-family: var(--serif); font-size: 22px; color: var(--ink); margin-bottom: 4px; letter-spacing: .04em; }
+.eval-head p { font-size: 12.5px; color: var(--muted); letter-spacing: .03em; }
+.eval-result { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.eval-pill { display: inline-flex; align-items: center; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 5px 14px; line-height: 1.6; letter-spacing: .02em; }
+.eval-pill.pass { background: #e9f8f0; color: #1b7a4b; border: 1px solid #b9e6cf; }
+.eval-pill.grade { background: #fbf5e7; color: #8a641f; border: 1px solid #e8d5a5; }
+.eval-desc { font-size: 14px; color: var(--muted); line-height: 1.9; margin-bottom: 16px; }
+.eval-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin: 0; padding: 16px 0 0; border-top: 1px dashed var(--line); }
+.eval-facts dt { font-size: 12px; color: #8798ad; margin-bottom: 3px; letter-spacing: .03em; }
+.eval-facts dd { margin: 0; font-size: 14px; color: #263c56; font-weight: 600; line-height: 1.65; }
+
+@media (max-width: 920px) {
+  .accredit-grid { grid-template-columns: 1fr; }
+  .eval-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .hero-badges { gap: 8px; }
+  .hero-badges span { font-size: 11.5px; padding: 4px 11px; }
+  .accredit-card { padding: 22px 20px 20px; }
+  .accredit-head { gap: 14px; }
+  .accredit-badge { width: 64px; height: 64px; font-size: 20px; }
+  .accredit-head h3 { font-size: 20px; }
+  .accredit-points { grid-template-columns: 1fr; }
+  .eval-card { padding: 22px 18px 20px; }
+  .eval-head h3 { font-size: 20px; }
+  .eval-facts { grid-template-columns: 1fr; }
+}
