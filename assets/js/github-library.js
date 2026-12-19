@@ -282,7 +282,13 @@
       visibilityFailed: function (msg) { return '修改可见范围失败：' + msg; },
       visibilityMissing: '仓库清单中找不到该条目。',
       adminViewHint: '管理员视图：显示全部条目（含仅链接 / 仅站长可见）。',
-      repoEmptyHidden: '暂时没有公开的电子书。'
+      repoEmptyHidden: '暂时没有公开的电子书。',
+      deleteAction: '删除',
+      confirmDelete: function (name) { return '确认删除仓库中的「' + name + '」吗？\n\n将同时删除 GitHub 仓库中的文件和目录记录，此操作无法撤销。GitHub Pages 通常约 1 分钟后同步。'; },
+      deleting: '正在删除…',
+      deleted: function (name) { return '已删除「' + name + '」。GitHub Pages 通常约 1 分钟后同步。'; },
+      deleteFailed: function (msg) { return '删除失败：' + msg; },
+      deleteMissing: '仓库清单中找不到这个文件。'
     },
     en: {
       visName: 'Visibility',
@@ -296,7 +302,13 @@
       visibilityFailed: function (msg) { return 'Could not change visibility: ' + msg; },
       visibilityMissing: 'This item was not found in the repository manifest.',
       adminViewHint: 'Administrator view: showing all items (including Link only / Admin only).',
-      repoEmptyHidden: 'No public e-books yet.'
+      repoEmptyHidden: 'No public e-books yet.',
+      deleteAction: 'Delete',
+      confirmDelete: function (name) { return 'Delete “' + name + '” from the repository?\n\nThis removes both the file and its catalogue entry from GitHub and cannot be undone. GitHub Pages usually updates in about a minute.'; },
+      deleting: 'Deleting…',
+      deleted: function (name) { return 'Deleted “' + name + '”. GitHub Pages usually updates in about a minute.'; },
+      deleteFailed: function (msg) { return 'Delete failed: ' + msg; },
+      deleteMissing: 'This item was not found in the repository manifest.'
     },
     ru: {
       visName: 'Видимость',
@@ -310,7 +322,13 @@
       visibilityFailed: function (msg) { return 'Не удалось изменить видимость: ' + msg; },
       visibilityMissing: 'Элемент не найден в списке репозитория.',
       adminViewHint: 'Режим администратора: показаны все элементы (включая «Только по ссылке» / «Только администратор»).',
-      repoEmptyHidden: 'Публичных электронных книг пока нет.'
+      repoEmptyHidden: 'Публичных электронных книг пока нет.',
+      deleteAction: 'Удалить',
+      confirmDelete: function (name) { return 'Удалить «' + name + '» из репозитория?\n\nБудут удалены и файл, и запись в каталоге на GitHub. Это действие нельзя отменить. GitHub Pages обычно обновляется примерно через минуту.'; },
+      deleting: 'Удаление…',
+      deleted: function (name) { return '«' + name + '» удалён(а). GitHub Pages обычно обновляется примерно через минуту.'; },
+      deleteFailed: function (msg) { return 'Не удалось удалить: ' + msg; },
+      deleteMissing: 'Этот элемент не найден в каталоге репозитория.'
     },
     ja: {
       visName: '公開範囲',
@@ -324,7 +342,13 @@
       visibilityFailed: function (msg) { return '公開範囲の変更に失敗しました：' + msg; },
       visibilityMissing: 'リポジトリの一覧にこの項目が見つかりません。',
       adminViewHint: '管理者ビュー：全項目（リンク経由のみ / 管理者のみを含む）を表示しています。',
-      repoEmptyHidden: '現在、公開されている電子書籍はありません。'
+      repoEmptyHidden: '現在、公開されている電子書籍はありません。',
+      deleteAction: '削除',
+      confirmDelete: function (name) { return 'リポジトリから「' + name + '」を削除しますか？\n\nGitHub 上のファイルと書誌の両方が削除され、元に戻せません。GitHub Pages は通常 1 分ほどで更新されます。'; },
+      deleting: '削除中…',
+      deleted: function (name) { return '「' + name + '」を削除しました。GitHub Pages は通常 1 分ほどで更新されます。'; },
+      deleteFailed: function (msg) { return '削除に失敗しました：' + msg; },
+      deleteMissing: 'この項目はリポジトリの一覧に見つかりません。'
     },
     de: {
       visName: 'Sichtbarkeit',
@@ -338,7 +362,13 @@
       visibilityFailed: function (msg) { return 'Sichtbarkeit konnte nicht geändert werden: ' + msg; },
       visibilityMissing: 'Dieser Eintrag wurde in der Repository-Liste nicht gefunden.',
       adminViewHint: 'Admin-Ansicht: alle Einträge sichtbar (auch Nur per Link / Nur Administrator).',
-      repoEmptyHidden: 'Derzeit keine öffentlichen E-Books.'
+      repoEmptyHidden: 'Derzeit keine öffentlichen E-Books.',
+      deleteAction: 'Löschen',
+      confirmDelete: function (name) { return '„' + name + '“ aus dem Repository löschen?\n\nDadurch werden sowohl die Datei als auch der Katalogeintrag auf GitHub entfernt. Dies kann nicht rückgängig gemacht werden. GitHub Pages aktualisiert sich meist in etwa einer Minute.'; },
+      deleting: 'Wird gelöscht…',
+      deleted: function (name) { return '„' + name + '“ wurde gelöscht. GitHub Pages aktualisiert sich meist in etwa einer Minute.'; },
+      deleteFailed: function (msg) { return 'Löschen fehlgeschlagen: ' + msg; },
+      deleteMissing: 'Dieser Eintrag wurde im Repository-Katalog nicht gefunden.'
     }
   }[lang];
 
@@ -635,6 +665,7 @@
   var adminUnlocked = false;
   try { adminUnlocked = sessionStorage.getItem(UNLOCK_KEY) === '1' && !!readStoredToken(); } catch (e) {}
   var visUpdating = false;
+  var deleting = false;
   fillVisSelect(newVisSelect, 'public');
 
   tokenInput.placeholder = S.tokenPlaceholder;
@@ -734,7 +765,7 @@
     });
 
     if (adminHint) adminHint.hidden = !isAdmin;
-    if (newVisSelect) newVisSelect.disabled = uploading || visUpdating;
+    if (newVisSelect) newVisSelect.disabled = uploading || visUpdating || deleting;
 
     visible.forEach(function (book) {
       var li = document.createElement('li');
@@ -779,13 +810,24 @@
       actions.appendChild(rd);
       actions.appendChild(dl);
 
+      if (isAdmin) {
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'ws-mini ws-mini-danger';
+        delBtn.textContent = V.deleteAction;
+        delBtn.disabled = uploading || visUpdating || deleting;
+        delBtn.setAttribute('aria-label', V.deleteAction + ': ' + book.name);
+        delBtn.addEventListener('click', function () { deleteBook(book); });
+        actions.appendChild(delBtn);
+      }
+
       var visSel = null;
       if (isAdmin) {
         visSel = document.createElement('select');
         visSel.className = 'gl-vis-select gl-row-select';
         fillVisSelect(visSel, vis);
         visSel.setAttribute('aria-label', V.visName + ': ' + (book.title || book.name));
-        visSel.disabled = uploading || visUpdating;
+        visSel.disabled = uploading || visUpdating || deleting;
         visSel.addEventListener('change', function () { changeVisibility(book, visSel.value); });
       }
 
@@ -980,7 +1022,7 @@
   }
 
   function changeVisibility(book, newVis) {
-    if (visUpdating || uploading) return;
+    if (visUpdating || uploading || deleting) return;
     var token = tokenInput.value.trim();
     newVis = normalizeVisibility(newVis);
     if (!token) { showUploadMessage(S.tokenMissing, 'error'); renderRepoBooks(); return; }
@@ -1003,6 +1045,73 @@
     });
   }
 
+  function deleteCommit(token, name) {
+    return withRetry(function () {
+      var state = {};
+      return apiFetch('GET', '/repos/' + OWNER + '/' + REPO + '/git/ref/heads/' + encodeURIComponent(BRANCH), token).then(function (ref) {
+        state.parent = ref.object.sha;
+        return apiFetch('GET', '/repos/' + OWNER + '/' + REPO + '/git/commits/' + state.parent, token);
+      }).then(function (commit) {
+        state.baseTree = commit.tree.sha;
+        return loadManifestWithToken(token);
+      }).then(function (manifest) {
+        var entry = manifest.books.filter(function (b) { return b.name === name; })[0];
+        if (!entry) throw new Error(V.deleteMissing);
+        var nextBooks = manifest.books.filter(function (b) { return b.name !== name; }).map(function (b) {
+          return { name: b.name, title: b.title, path: b.path, size: b.size, type: b.type, uploadedAt: b.uploadedAt, visibility: normalizeVisibility(b.visibility) };
+        });
+        var next = { version: 1, updated: new Date().toISOString(), books: nextBooks };
+        return uploadBlob(token, utf8ToBase64(JSON.stringify(next, null, 2))).then(function (sha) {
+          return apiFetch('POST', '/repos/' + OWNER + '/' + REPO + '/git/trees', token, {
+            base_tree: state.baseTree,
+            tree: [
+              { path: entry.path || (DIR + '/' + name), mode: '100644', type: 'blob', sha: null },
+              { path: MANIFEST_PATH, mode: '100644', type: 'blob', sha: sha }
+            ]
+          });
+        }).then(function (tree) {
+          return apiFetch('POST', '/repos/' + OWNER + '/' + REPO + '/git/commits', token, {
+            message: 'Library: delete "' + name + '" from GitHub (' + new Date().toISOString() + ')',
+            tree: tree.sha,
+            parents: [state.parent]
+          });
+        }).then(function (commit) {
+          return apiFetch('PATCH', '/repos/' + OWNER + '/' + REPO + '/git/refs/heads/' + encodeURIComponent(BRANCH), token, {
+            sha: commit.sha,
+            force: false
+          }).then(function () { return next; }).catch(function (err) {
+            if (err && (err.status === 422 || err.status === 409)) err.conflict = true;
+            throw err;
+          });
+        });
+      });
+    }, 3);
+  }
+
+  function deleteBook(book) {
+    if (deleting || visUpdating || uploading) return;
+    var token = tokenInput.value.trim();
+    if (!token) { showUploadMessage(S.tokenMissing, 'error'); return; }
+    var display = book.title || titleFromName(book.name);
+    if (!window.confirm(V.confirmDelete(display))) return;
+    deleting = true;
+    showUploadMessage(V.deleting, '');
+    renderRepoBooks();
+    deleteCommit(token, book.name).then(function (next) {
+      repoBooks = (next.books || []).map(function (b) {
+        return { name: b.name, title: b.title, path: b.path, size: b.size, type: b.type, uploadedAt: b.uploadedAt, visibility: normalizeVisibility(b.visibility) };
+      });
+      loadingState = 'ok';
+      deleting = false;
+      renderRepoBooks();
+      showUploadMessage(V.deleted(display), 'success');
+    }).catch(function (err) {
+      deleting = false;
+      renderRepoBooks();
+      showUploadMessage(V.deleteFailed(errorText(err)), 'error');
+    });
+  }
+
   function setBusy(busy) {
     uploading = busy;
     dropzone.classList.toggle('ws-disabled', busy);
@@ -1014,7 +1123,7 @@
   }
 
   function startUpload(list) {
-    if (uploading) return;
+    if (uploading || deleting) return;
     var token = tokenInput.value.trim();
     var incoming = Array.prototype.slice.call(list || []);
     if (!token) { showUploadMessage(S.tokenMissing, 'error'); return; }
@@ -1070,9 +1179,9 @@
   }
 
   /* ---------------- uploader controls ---------------- */
-  dropzone.addEventListener('click', function () { if (!uploading && fileInput) fileInput.click(); });
+  dropzone.addEventListener('click', function () { if (!uploading && !deleting && fileInput) fileInput.click(); });
   dropzone.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!uploading && fileInput) fileInput.click(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!uploading && !deleting && fileInput) fileInput.click(); }
   });
   fileInput.addEventListener('change', function () {
     var files = Array.prototype.slice.call(fileInput.files || []);
@@ -1080,14 +1189,14 @@
     startUpload(files);
   });
   ['dragenter', 'dragover'].forEach(function (evt) {
-    dropzone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); if (!uploading) dropzone.classList.add('dragover'); });
+    dropzone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); if (!uploading && !deleting) dropzone.classList.add('dragover'); });
   });
   ['dragleave', 'dragend', 'drag'].forEach(function (evt) {
     dropzone.addEventListener(evt, function (e) { e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover'); });
   });
   dropzone.addEventListener('drop', function (e) {
     e.preventDefault(); e.stopPropagation(); dropzone.classList.remove('dragover');
-    if (uploading) return;
+    if (uploading || deleting) return;
     if (e.dataTransfer && e.dataTransfer.files) startUpload(e.dataTransfer.files);
   });
   window.addEventListener('dragover', function (e) { e.preventDefault(); });
