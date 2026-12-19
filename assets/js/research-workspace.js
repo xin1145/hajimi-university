@@ -1,6 +1,6 @@
 /* Hajimi University · Research Learning Project workspace
  * Local-only project record + file storage (IndexedDB) — no upload to a server.
- * Used by research.html (zh) and en/research.html (en). Bilingual messages by <html lang>.
+ * Used by research.html and the localized research pages. Messages by <html lang>.
  */
 (function () {
   'use strict';
@@ -8,7 +8,9 @@
   var form = document.getElementById('wsProjectForm');
   if (!form) return;
 
-  var lang = (document.documentElement.lang || 'zh-CN').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
+  var rawLang = (document.documentElement.lang || 'zh-CN').toLowerCase();
+  var lang = rawLang.indexOf('zh') === 0 ? 'zh' : rawLang.indexOf('ru') === 0 ? 'ru' : rawLang.indexOf('ja') === 0 ? 'ja' : rawLang.indexOf('de') === 0 ? 'de' : 'en';
+  var LOCALE = { zh: 'zh-CN', en: 'en-US', ru: 'ru-RU', ja: 'ja-JP', de: 'de-DE' }[lang];
   var MAX_FILE = 50 * 1024 * 1024;
   var MAX_TOTAL = 200 * 1024 * 1024;
   var DB_NAME = 'hajimi-research-workspace';
@@ -60,6 +62,72 @@
       progressNote: 'Complete the project details and upload files to increase completeness.',
       progressDone: 'The project record is complete. Export the record and email it for formal submission.',
       nothingToClear: 'There are no files to clear.'
+    },
+    ru: {
+      saved: 'Сохранено на этом устройстве',
+      savedNow: 'Сохранено · только что',
+      fileCount: function (n) { return 'Файлов: ' + n; },
+      download: 'Скачать',
+      del: 'Удалить',
+      added: function (n) { return 'Добавлено файлов: ' + n + '. Файлы сохранены в этом браузере на устройстве.'; },
+      tooLarge: function (name) { return '«' + name + '» превышает лимит 50 МБ и не был добавлен.'; },
+      totalLimit: 'Достигнут общий лимит рабочей области (200 МБ). Сначала удалите некоторые файлы.',
+      saveFailed: 'Не удалось сохранить: хранилище браузера заполнено или недоступно в приватном режиме.',
+      storageUnavailable: 'Локальная база данных браузера недоступна, поэтому загрузка временно отключена. Выйдите из приватного режима или попробуйте другой браузер.',
+      confirmDelete: function (name) { return 'Удалить файл «' + name + '»?'; },
+      deleted: function (name) { return 'Файл «' + name + '» удалён.'; },
+      confirmClear: 'Удалить все загруженные файлы? Это действие нельзя отменить.',
+      cleared: 'Все файлы удалены.',
+      confirmReset: 'Очистить всю рабочую область? Сведения о проекте и все файлы будут удалены. Это действие нельзя отменить.',
+      reset: 'Рабочая область очищена.',
+      exported: 'Запись проекта экспортирована в JSON (только сведения о проекте и список файлов, без содержимого файлов).',
+      progressNote: 'Заполните сведения о проекте и загрузите файлы, чтобы повысить полноту.',
+      progressDone: 'Карточка проекта заполнена. Экспортируйте запись и отправьте её по электронной почте для официальной подачи.',
+      nothingToClear: 'Пока нет файлов для очистки.'
+    },
+    ja: {
+      saved: 'この端末に保存済み',
+      savedNow: '保存しました・たった今',
+      fileCount: function (n) { return n + ' 件のファイル'; },
+      download: 'ダウンロード',
+      del: '削除',
+      added: function (n) { return n + ' 件のファイルを追加し、この端末のブラウザに保存しました。'; },
+      tooLarge: function (name) { return '「' + name + '」は 50 MB の上限を超えているため追加されませんでした。'; },
+      totalLimit: 'ワークスペースの容量上限（200 MB）に達しました。先にファイルをいくつか削除してください。',
+      saveFailed: '保存に失敗しました。ブラウザの保存容量が不足しているか、プライベートモードの可能性があります。',
+      storageUnavailable: 'ブラウザのローカルデータベースを利用できないため、アップロードは一時的に停止しています。プライベートモードを終了するか、別のブラウザでお試しください。',
+      confirmDelete: function (name) { return '「' + name + '」を削除しますか？'; },
+      deleted: function (name) { return '「' + name + '」を削除しました。'; },
+      confirmClear: 'アップロードしたすべてのファイルを削除しますか？この操作は元に戻せません。',
+      cleared: 'すべてのファイルを削除しました。',
+      confirmReset: 'ワークスペースを空にしますか？プロジェクト情報とすべてのファイルが削除され、元に戻せません。',
+      reset: 'ワークスペースを空にしました。',
+      exported: 'プロジェクト記録を JSON ファイルとして書き出しました（プロジェクト情報とファイル一覧のみ、ファイル内容は含みません）。',
+      progressNote: 'プロジェクト情報を入力しファイルをアップロードすると、完成度が上がります。',
+      progressDone: 'プロジェクト記録が完成しました。記録を書き出してメールで正式に提出できます。',
+      nothingToClear: '削除できるファイルはまだありません。'
+    },
+    de: {
+      saved: 'Auf diesem Gerät gespeichert',
+      savedNow: 'Gespeichert · gerade eben',
+      fileCount: function (n) { return n + (n === 1 ? ' Datei' : ' Dateien'); },
+      download: 'Herunterladen',
+      del: 'Löschen',
+      added: function (n) { return n + (n === 1 ? ' Datei hinzugefügt und in diesem Browser auf diesem Gerät gespeichert.' : ' Dateien hinzugefügt und in diesem Browser auf diesem Gerät gespeichert.'); },
+      tooLarge: function (name) { return '„' + name + '“ überschreitet das Limit von 50 MB und wurde nicht hinzugefügt.'; },
+      totalLimit: 'Der Speicherplatz des Arbeitsbereichs (200 MB) ist erreicht. Bitte löschen Sie zuerst einige Dateien.',
+      saveFailed: 'Speichern fehlgeschlagen: Der Browserspeicher ist voll oder im privaten Modus nicht verfügbar.',
+      storageUnavailable: 'Die lokale Browserdatenbank ist nicht verfügbar, daher sind Uploads vorübergehend deaktiviert. Bitte verlassen Sie den privaten Modus oder verwenden Sie einen anderen Browser.',
+      confirmDelete: function (name) { return '„' + name + '“ löschen?'; },
+      deleted: function (name) { return '„' + name + '“ wurde gelöscht.'; },
+      confirmClear: 'Alle hochgeladenen Dateien löschen? Dies kann nicht rückgängig gemacht werden.',
+      cleared: 'Alle Dateien wurden gelöscht.',
+      confirmReset: 'Gesamten Arbeitsbereich leeren? Projektdaten und alle Dateien werden gelöscht. Dies kann nicht rückgängig gemacht werden.',
+      reset: 'Arbeitsbereich wurde geleert.',
+      exported: 'Projektprotokoll als JSON-Datei exportiert (nur Angaben und Dateiliste, keine Dateiinhalte).',
+      progressNote: 'Füllen Sie die Projektdetails aus und laden Sie Dateien hoch, um die Vollständigkeit zu erhöhen.',
+      progressDone: 'Das Projektprotokoll ist vollständig. Exportieren Sie es und senden Sie es per E-Mail zur formellen Einreichung.',
+      nothingToClear: 'Es sind keine Dateien zum Löschen vorhanden.'
     }
   }[lang];
 
@@ -121,7 +189,7 @@
 
   function formatDate(ts) {
     try {
-      return new Date(ts).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US', {
+      return new Date(ts).toLocaleString(LOCALE, {
         year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
       });
     } catch (e) {
