@@ -448,3 +448,20 @@
   .ws-file { flex-wrap: wrap; }
   .ws-file-actions { margin-left: auto; }
 }
+
+/* E-Book Library additions (reuses workspace styles) */
+.ebook-search { margin-bottom: 12px; }
+.ebook-search input {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid #cfdbe9; border-radius: 10px; padding: 10px 12px;
+  font: inherit; font-size: 14px; color: #223a55; background: #fff; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.ebook-search input::placeholder { color: #9aabbe; }
+.ebook-search input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 82, 124, .12); }
+.ebook-formats { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.ebook-formats h4 { font-size: 12.5px; font-weight: 600; color: #516a85; letter-spacing: .03em; margin: 0 0 8px; }
+.ebook-formats .tags { margin-top: 0; }
+a.campus-card { text-decoration: none; color: #fff; }
+a.campus-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.campus-card .campus-more { position: relative; z-index: 1; margin-top: 14px; font-size: 12.5px; letter-spacing: .08em; color: var(--gold-light); font-weight: 600; }
