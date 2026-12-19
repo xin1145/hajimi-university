@@ -512,8 +512,22 @@ body { overflow-wrap: anywhere; }
 .workspace-grid > *, .motto-grid > *, .campus-grid > *, .admission-grid > *, .contact-grid > *,
 .footer-grid > *, .about-stats > *, .campus-strip > *, .ql-text { min-width: 0; }
 .stat-date { white-space: normal; line-height: 1.3; overflow-wrap: anywhere; }
+.ws-files-head { flex-wrap: wrap; }
+.ws-panel > h3, .ws-files-head h3 { overflow-wrap: anywhere; }
 @media (max-width: 620px) {
   .stat-date { font-size: clamp(13px, 4.1vw, 17px); }
+}
+@media (max-width: 340px) {
+  .header-inner { gap: 8px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand-emblem { width: 36px; height: 36px; }
+  .brand-text { min-width: 0; }
+  .brand-text strong { font-size: 16px; letter-spacing: .02em; }
+  .brand-text small { font-size: 8.5px; letter-spacing: .06em; }
+  .nav-toggle { flex: none; width: 38px; height: 38px; padding: 9px 8px; }
+  .topbar-title { font-size: 11px; letter-spacing: .01em; }
+  .topbar .lang-switch > summary { font-size: 12px; padding: 4px 4px; }
+  .accredit-head > div, .eval-head > div { min-width: 0; }
 }
 
 /* ============================================================
