@@ -207,7 +207,8 @@ Resolve-DnsName hajimi.university
 - 提交成功后 GitHub Pages 通常约 1 分钟自动重新发布。普通访客没有 Token，无法写入仓库。
 - 文件结构：GitHub 仓库的 `research/` 存项目资料文件，`research/index.json` 存清单（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt, visibility }] }`）。
 - **可见范围（站长）**：验证 Token 后进入「管理员视图」，仓库资料每条右侧多出一个可见范围下拉框（公开 · 所有人 / 仅链接可见 / 仅站长可见），修改后立即提交更新 `research/index.json` 的 `visibility` 字段；上传前也可在左栏「新上传文件的可见范围」选择新文件的默认范围（新文件默认公开；覆盖同名文件时保留原可见范围）。普通访客只能看到 `visibility: "public"` 的资料；「仅链接可见」不出现在列表但可用直接链接访问；「仅站长可见」只在站长解锁的视图显示。
-  - 重要：GitHub 仓库是公开仓库，文件本体仍保存在公开仓库中，可见范围只控制本站列表展示，不是加密或真正的访问权限控制。
+- 重要：GitHub 仓库是公开仓库，文件本体仍保存在公开仓库中，可见范围只控制本站列表展示，不是加密或真正的访问权限控制。
+- **删除（站长）**：验证 Token 后在管理员视图，每条资料旁出现「删除」按钮；确认后通过 GitHub Git Data API 同时删除 `research/` 中的文件与 `research/index.json` 中的目录记录并提交，取消则不会改动仓库；提交冲突自动重试，删除后约 1 分钟由 GitHub Pages 同步。普通访客不显示删除按钮。
 
 ## 图书馆 · 电子书库
 
@@ -224,7 +225,8 @@ Resolve-DnsName hajimi.university
   - **PDF**：浏览器内置 PDF 阅读器（iframe），可点「在新标签页打开」
   - **图片**：PNG / JPG / WebP / GIF / BMP / AVIF
   - **TXT / MD**：UTF-8 文本（兼容 UTF-16 LE/BE），支持 A− / A+ 调整字号
-  - **EPUB**：纯 JS 解析无 DRM 的文本类 EPUB（读取 ZIP 中央目录 → `container.xml` → OPF 清单与 spine → 章节 XHTML 提取文本），按章节合并显示，支持字号调整；不保留原书排版和图片，DRM 加密 EPUB 不支持
+  - **EPUB**：纯 JS 解析无 DRM 的文本类 EPUB（读取 ZIP 中央目录 → `container.xml` → OPF 清单与 spine → 章节 XHTML 提取文本）；**按章节按需解压显示**，阅读器底部提供「上一章 / 下一章」和输入章号跳转，大型书（例如两千多章）不再一次性解压全书导致页面卡死；支持字号调整；不保留原书排版和图片，DRM 加密 EPUB 不支持
+  - **TXT / MD 大文件**会自动分页（超过 15 万字符时约每 8 万字符一页），底部提供上一页/下一页和输入页码跳转；短文本直接显示
   - 其余格式（MOBI、AZW3、DOC/DOCX、PPT/PPTX 等）会提示暂不支持在线阅读，请下载后用专用阅读器打开
 - 阅读器可点右上角 ✕、遮罩或按 Esc 关闭；手机竖屏下全屏显示
 - 注：线上阅览的电子书仍是本地书架（IndexedDB）或 GitHub 仓库中的文件，不会上传到第三方阅读服务
@@ -244,3 +246,4 @@ Resolve-DnsName hajimi.university
 - 文件结构：GitHub 仓库的 `ebooks/` 存电子书文件，`ebooks/index.json` 存书目（`{ version, updated, books: [{ name, title, path, size, type, uploadedAt, visibility }] }`）。
 - **可见范围（站长）**：验证 Token 后进入「管理员视图」，仓库书库每条右侧多出一个可见范围下拉框（公开 · 所有人 / 仅链接可见 / 仅站长可见），修改后立即提交更新 `ebooks/index.json` 的 `visibility` 字段；上传前也可在左栏「新上传文件的可见范围」选择新文件的默认范围（新文件默认公开；覆盖同名文件时保留原可见范围）。普通访客只能看到 `visibility: "public"` 的电子书；「仅链接可见」不出现在列表但可用直接链接访问；「仅站长可见」只在站长解锁的视图显示。
   - 重要：GitHub 仓库是公开仓库，文件本体仍保存在公开仓库中，可见范围只控制本站列表展示，不是加密或真正的访问权限控制。
+- **删除（站长）**：验证 Token 后在管理员视图，每本电子书旁出现「删除」按钮；确认后通过 GitHub Git Data API 同时删除 `ebooks/` 中的文件与 `ebooks/index.json` 中的书目记录并提交，取消则不会改动仓库；提交冲突自动重试，删除后约 1 分钟由 GitHub Pages 同步。普通访客不显示删除按钮。

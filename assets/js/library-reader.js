@@ -53,6 +53,15 @@
     }
   }[lang];
 
+  /* Pager labels for chunked reading (EPUB chapters / long TXT pages). */
+  var PG = {
+    zh: { chapter: function (i, n) { return '第 ' + i + ' / ' + n + ' 章'; }, page: function (i, n) { return '第 ' + i + ' / ' + n + ' 页'; }, prev: '上一章', next: '下一章', prevPage: '上一页', nextPage: '下一页', go: '跳转', jump: '跳转到编号' },
+    en: { chapter: function (i, n) { return 'Chapter ' + i + ' / ' + n; }, page: function (i, n) { return 'Page ' + i + ' / ' + n; }, prev: 'Previous', next: 'Next', prevPage: 'Previous', nextPage: 'Next', go: 'Go', jump: 'Go to number' },
+    ru: { chapter: function (i, n) { return 'Глава ' + i + ' из ' + n; }, page: function (i, n) { return 'Страница ' + i + ' из ' + n; }, prev: 'Назад', next: 'Далее', prevPage: 'Назад', nextPage: 'Далее', go: 'Перейти', jump: 'Перейти к номеру' },
+    ja: { chapter: function (i, n) { return '第 ' + i + ' / ' + n + ' 章'; }, page: function (i, n) { return '第 ' + i + ' / ' + n + ' ページ'; }, prev: '前へ', next: '次へ', prevPage: '前へ', nextPage: '次へ', go: '移動', jump: '番号へ移動' },
+    de: { chapter: function (i, n) { return 'Kapitel ' + i + ' von ' + n; }, page: function (i, n) { return 'Seite ' + i + ' von ' + n; }, prev: 'Zurück', next: 'Weiter', prevPage: 'Zurück', nextPage: 'Weiter', go: 'Los', jump: 'Zu Nummer springen' }
+  }[lang];
+
   var IMG_EXTS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'avif'];
 
   /* ---------------- DOM ---------------- */
@@ -76,6 +85,13 @@
         '</div>' +
       '</div>' +
       '<div class="reader-body" id="readerBody"></div>' +
+      '<div class="reader-pager" id="readerPager" hidden>' +
+        '<button type="button" class="reader-btn" id="readerPrev"></button>' +
+        '<span class="reader-pager-info" id="readerPagerInfo"></span>' +
+        '<button type="button" class="reader-btn" id="readerNext"></button>' +
+        '<input type="number" class="reader-pager-input" id="readerPageInput" min="1" step="1" inputmode="numeric">' +
+        '<button type="button" class="reader-btn" id="readerGo"></button>' +
+      '</div>' +
     '</div>';
   document.body.appendChild(modal);
 
@@ -86,8 +102,15 @@
   var fontUpBtn = modal.querySelector('#readerFontUp');
   var newTabEl = modal.querySelector('#readerNewTab');
   var closeBtn = modal.querySelector('#readerClose');
+  var pagerEl = modal.querySelector('#readerPager');
+  var pagerInfoEl = modal.querySelector('#readerPagerInfo');
+  var prevBtn = modal.querySelector('#readerPrev');
+  var nextBtn = modal.querySelector('#readerNext');
+  var pageInput = modal.querySelector('#readerPageInput');
+  var goBtn = modal.querySelector('#readerGo');
 
-  var state = { token: 0, objectUrl: null, lastFocus: null, textEl: null, fontSize: 18 };
+  var state = { token: 0, objectUrl: null, lastFocus: null, textEl: null, fontSize: 18, epubBook: null, navGo: null };
+  var nav = { kind: null, total: 0, index: 0 };
 
   /* ---------------- helpers ---------------- */
   function extOf(name) {
@@ -145,6 +168,93 @@
     if (!state.textEl) return;
     state.fontSize = Math.max(13, Math.min(30, state.fontSize + delta));
     state.textEl.style.fontSize = state.fontSize + 'px';
+  }
+
+  /* ---------------- pager (EPUB chapters / long TXT pages) ---------------- */
+  function hidePager() {
+    nav.kind = null; nav.total = 0; nav.index = 0;
+    pagerEl.hidden = true;
+    state.navGo = null;
+  }
+  function updatePager() {
+    if (!nav.kind) { pagerEl.hidden = true; return; }
+    pagerEl.hidden = false;
+    pagerInfoEl.textContent = (nav.kind === 'chapter' ? PG.chapter : PG.page)(nav.index + 1, nav.total);
+    var prevLabel = nav.kind === 'chapter' ? PG.prev : PG.prevPage;
+    var nextLabel = nav.kind === 'chapter' ? PG.next : PG.nextPage;
+    prevBtn.textContent = '‹ ' + prevLabel;
+    prevBtn.setAttribute('aria-label', prevLabel);
+    nextBtn.textContent = nextLabel + ' ›';
+    nextBtn.setAttribute('aria-label', nextLabel);
+    prevBtn.disabled = nav.index <= 0;
+    nextBtn.disabled = nav.index >= nav.total - 1;
+    pageInput.max = String(Math.max(1, nav.total));
+    pageInput.setAttribute('aria-label', PG.jump);
+    pageInput.placeholder = String(nav.index + 1);
+    goBtn.textContent = PG.go;
+  }
+  function setPager(kind, total, index, go) {
+    nav.kind = kind; nav.total = total; nav.index = index; state.navGo = go || null;
+    updatePager();
+  }
+  function navigatePager(i) {
+    if (!nav.kind || i < 0 || i >= nav.total) return;
+    if (state.navGo) state.navGo(i);
+  }
+  function goToTyped() {
+    if (!nav.kind) return;
+    var v = parseInt(pageInput.value, 10);
+    if (!(v >= 1 && v <= nav.total)) { pageInput.value = String(nav.index + 1); return; }
+    navigatePager(v - 1);
+  }
+
+  function showLongText(token, text) {
+    var MAX = 80000;
+    if (text.length <= 150000) { hidePager(); showText(text); return; }
+    var pages = [];
+    var pos = 0;
+    while (pos < text.length) {
+      var end = Math.min(text.length, pos + MAX);
+      if (end < text.length) {
+        var nl = text.lastIndexOf('\n', end);
+        if (nl > pos + MAX * 0.5) end = nl + 1;
+      }
+      pages.push(text.slice(pos, end));
+      pos = end;
+    }
+    var go = function (i) {
+      if (token !== state.token) return;
+      nav.index = i;
+      showText(pages[i]);
+      updatePager();
+    };
+    setPager('page', pages.length, 0, go);
+    go(0);
+  }
+
+  function openChapter(token, idx) {
+    var book = state.epubBook;
+    if (!book) return;
+    var total = book.chapterCount;
+    setPager('chapter', total, idx, function (i) { openChapter(token, i); });
+    state.chapterSeq = (state.chapterSeq || 0) + 1;
+    var req = state.chapterSeq;
+    showMessage(L.loading);
+    book.getChapter(idx).then(function (text) {
+      if (token !== state.token || req !== state.chapterSeq) return;
+      if (!text || !text.trim()) {
+        /* Cover pages / image-only pages carry no text: skip to the next chapter. */
+        if (idx + 1 < total) { openChapter(token, idx + 1); return; }
+        showMessage(L.emptyText);
+        return;
+      }
+      showText(text);
+      setFontButtons(true);
+      nav.index = idx;
+      updatePager();
+    }).catch(function () {
+      if (token === state.token && req === state.chapterSeq) showMessage(L.epubError);
+    });
   }
 
   function blobToArrayBuffer(blob) {
@@ -309,26 +419,33 @@
             }
           }
           var baseDir = opfPath.indexOf('/') >= 0 ? opfPath.slice(0, opfPath.lastIndexOf('/') + 1) : '';
-          var tasks = spineIds.map(function (idref) {
+          var isHtmlItem = function (it) {
+            return it && it.href && (/html|xhtml/i.test(it.mediaType) || /\.(x?html?|htm)$/i.test(it.href));
+          };
+          var chapters = [];
+          spineIds.forEach(function (idref) {
             var item = manifest[idref];
-            if (!item || !item.href) return null;
-            return zip.getText(resolvePath(baseDir, item.href));
+            if (isHtmlItem(item)) chapters.push(resolvePath(baseDir, item.href));
           });
-          if (!tasks.filter(Boolean).length) {
+          if (!chapters.length) {
             Object.keys(manifest).forEach(function (id) {
               var it = manifest[id];
-              if (it && /html|xhtml/i.test(it.mediaType + ' ' + it.href)) tasks.push(zip.getText(resolvePath(baseDir, it.href)));
+              if (isHtmlItem(it)) chapters.push(resolvePath(baseDir, it.href));
             });
           }
-          return Promise.all(tasks).then(function (contents) {
-            var chapters = [];
-            contents.forEach(function (html) {
-              if (!html) return;
-              var text = htmlToText(html);
-              if (text) chapters.push(text);
+          var cache = {};
+          /* Decompress chapters on demand only: a large web-novel EPUB can hold
+             thousands of chapters, and loading them all at once froze the page. */
+          function getChapter(idx) {
+            if (idx < 0 || idx >= chapters.length) return Promise.resolve('');
+            if (Object.prototype.hasOwnProperty.call(cache, idx)) return Promise.resolve(cache[idx]);
+            return zip.getText(chapters[idx]).then(function (html) {
+              var text = html ? htmlToText(html) : '';
+              cache[idx] = text;
+              return text;
             });
-            return { title: metaTitle, chapters: chapters };
-          });
+          }
+          return { title: metaTitle, chapterCount: chapters.length, getChapter: getChapter };
         });
       });
     });
@@ -343,6 +460,9 @@
     if (modal.hidden) state.lastFocus = document.activeElement;
     clearBody();
     revokeObjectUrl();
+    hidePager();
+    state.epubBook = null;
+    state.chapterSeq = (state.chapterSeq || 0) + 1;
 
     titleEl.textContent = opts.title || titleFromName(name) || L.untitled;
     metaEl.textContent = name || '';
@@ -391,7 +511,7 @@
         if (token !== state.token) return;
         var text = decodeText(buf);
         if (!text.trim()) { showMessage(L.emptyText); return; }
-        showText(text);
+        showLongText(token, text);
       }).catch(function () {
         if (token === state.token) showMessage(L.error);
       });
@@ -407,9 +527,9 @@
       }).then(function (book) {
         if (!book || token !== state.token) return;
         if (book.title) titleEl.textContent = book.title;
-        var full = book.chapters.filter(Boolean).join('\n\n────────\n\n').trim();
-        if (!full) { showMessage(L.emptyText); return; }
-        showText(full);
+        if (!book.chapterCount) { showMessage(L.emptyText); return; }
+        state.epubBook = book;
+        openChapter(token, 0);
       }).catch(function () {
         if (token === state.token) showMessage(L.epubError);
       });
@@ -427,6 +547,9 @@
     document.body.classList.remove('reader-open');
     clearBody();
     revokeObjectUrl();
+    hidePager();
+    state.epubBook = null;
+    state.chapterSeq = (state.chapterSeq || 0) + 1;
     if (state.lastFocus && typeof state.lastFocus.focus === 'function') {
       try { state.lastFocus.focus(); } catch (e) {}
     }
@@ -435,6 +558,12 @@
 
   closeBtn.addEventListener('click', closeReader);
   modal.querySelector('.reader-backdrop').addEventListener('click', closeReader);
+  prevBtn.addEventListener('click', function () { navigatePager(nav.index - 1); });
+  nextBtn.addEventListener('click', function () { navigatePager(nav.index + 1); });
+  goBtn.addEventListener('click', goToTyped);
+  pageInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); goToTyped(); }
+  });
   fontDownBtn.addEventListener('click', function () { changeFont(-2); });
   fontUpBtn.addEventListener('click', function () { changeFont(2); });
   document.addEventListener('keydown', function (e) {

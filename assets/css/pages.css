@@ -620,3 +620,27 @@ body.reader-open { overflow: hidden; }
   .ws-file .gl-row-select { margin-left: auto; }
   .gl-vis-row { align-items: flex-start; flex-direction: column; }
 }
+
+/* Online reader pager (EPUB chapters / long TXT pages) */
+.reader-pager {
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-top: 1px solid var(--line); background: #fff;
+}
+.reader-pager[hidden] { display: none !important; }
+.reader-pager-info { font-size: 12.5px; color: #41566e; font-weight: 600; min-width: 110px; text-align: center; }
+.reader-pager-input {
+  width: 74px; min-height: 34px; box-sizing: border-box; padding: 4px 8px;
+  border: 1px solid #cfdbe9; border-radius: 8px; font: inherit; font-size: 13px;
+  color: #223a55; text-align: center; background: #fff;
+}
+.reader-pager .reader-btn { min-height: 34px; padding: 5px 10px; font-size: 12.5px; }
+.reader-pager .reader-btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 620px) {
+  .reader-pager { gap: 6px; padding: 6px 8px; }
+  .reader-pager-info { min-width: 86px; font-size: 12px; }
+  .reader-pager-input { width: 64px; }
+  .reader-pager .reader-btn { padding: 5px 8px; font-size: 12px; }
+}
+
+/* Repository admin actions: read / download / delete (+ visibility select) wrap on narrow rows */
+.ws-file-actions { flex-wrap: wrap; justify-content: flex-end; max-width: 100%; }
