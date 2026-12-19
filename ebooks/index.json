@@ -1,16 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-19T09:57:55.963Z",
+  "updated": "2026-12-19T09:58:36.057Z",
   "books": [
-    {
-      "name": "重要.txt",
-      "title": "重要",
-      "path": "ebooks/重要.txt",
-      "size": 212,
-      "type": "text/plain",
-      "uploadedAt": "2026-12-19T07:59:35.366Z",
-      "visibility": "admin"
-    },
     {
       "name": "1_大爱仙尊无删减特制版(1).epub",
       "title": "1_大爱仙尊无删减特制版(1)",
